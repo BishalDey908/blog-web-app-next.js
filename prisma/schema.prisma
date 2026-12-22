@@ -1,0 +1,596 @@
+// ==============================================================================
+// ZeroTrace Cybersecurity Publication — PostgreSQL Schema (Prisma ORM)
+// ==============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+// ------------------------------------------------------------------------------
+// Enums
+// ------------------------------------------------------------------------------
+
+enum PostStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ArticleDifficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  RESEARCH
+}
+
+enum CommentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SPAM
+}
+
+enum ReportStatus {
+  OPEN
+  REVIEWED
+  DISMISSED
+}
+
+enum StorageProvider {
+  CLOUDINARY
+  LOCAL
+}
+
+enum SubscriberStatus {
+  PENDING
+  ACTIVE
+  UNSUBSCRIBED
+  BOUNCED
+}
+
+enum CampaignStatus {
+  DRAFT
+  SENDING
+  SENT
+  FAILED
+}
+
+enum AdProvider {
+  ADSENSE
+  CUSTOM_HTML
+}
+
+enum AdPlacementType {
+  HEADER_BANNER
+  SIDEBAR
+  IN_ARTICLE
+  FOOTER_BANNER
+  CUSTOM
+}
+
+enum AnalyticsEventType {
+  PAGE_VIEW
+  ENGAGEMENT
+  NEWSLETTER_CONVERSION
+  AD_IMPRESSION
+}
+
+// ------------------------------------------------------------------------------
+// Authentication & Role-Based Access Control (RBAC)
+// ------------------------------------------------------------------------------
+
+model Role {
+  id          String           @id @default(cuid())
+  slug        String           @unique // e.g. "admin", "editor", "author", "moderator"
+  name        String
+  description String?
+  isSystem    Boolean          @default(false)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  users       User[]
+  permissions RolePermission[]
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  key         String           @unique // e.g. "posts:publish", "seo:manage", "users:manage"
+  description String?
+  createdAt   DateTime         @default(now())
+
+  roles       RolePermission[]
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  roleId       String
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  role          Role           @relation(fields: [roleId], references: [id])
+  sessions      Session[]
+  authorProfile AuthorProfile?
+  comments      Comment[]
+  bookmarks     Bookmark[]
+  mediaAssets   MediaAsset[]
+  activityLogs  ActivityLog[]
+  redirects     Redirect[]
+
+  @@index([roleId])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  ipAddress String?
+  userAgent String?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ------------------------------------------------------------------------------
+// Authors, Categories, Tags & Blog Posts
+// ------------------------------------------------------------------------------
+
+model AuthorProfile {
+  id            String   @id @default(cuid())
+  userId        String?  @unique
+  slug          String   @unique
+  displayName   String
+  headline      String?
+  bio           String?  @db.Text
+  avatarUrl     String?
+  twitterHandle String?
+  githubHandle  String?
+  linkedinUrl   String?
+  websiteUrl    String?
+  expertise     String[] @default([])
+  isFeatured    Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user  User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+  posts Post[]
+
+  @@index([slug])
+}
+
+model Category {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String
+  description String?    @db.Text
+  icon        String?    // Lucide icon name
+  accentColor String?    // Optional subtle hex badge color
+  parentId    String?
+  sortOrder   Int        @default(0)
+  isVisible   Boolean    @default(true)
+  seoTitle    String?
+  seoDesc     String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  parent   Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryHierarchy")
+  posts    Post[]
+
+  @@index([isVisible, sortOrder])
+}
+
+model Tag {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  description String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  posts PostTag[]
+}
+
+model Post {
+  id                 String            @id @default(cuid())
+  slug               String            @unique
+  title              String
+  subtitle           String?
+  excerpt            String?           @db.Text
+  contentJson        Json?
+  contentHtml        String            @db.Text
+  contentText        String            @default("") @db.Text
+  status             PostStatus        @default(DRAFT)
+  difficulty         ArticleDifficulty @default(INTERMEDIATE)
+  publishedAt        DateTime?
+  scheduledFor       DateTime?
+  contentUpdatedAt   DateTime?
+  readingTimeMinutes Int               @default(1)
+  wordCount          Int               @default(0)
+  isFeatured         Boolean           @default(false)
+  isPinnedTrending   Boolean           @default(false)
+  allowComments      Boolean           @default(true)
+  viewCount          Int               @default(0)
+  bookmarkCount      Int               @default(0)
+  authorId           String
+  categoryId         String
+  featuredImageId    String?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  author        AuthorProfile    @relation(fields: [authorId], references: [id])
+  category      Category         @relation(fields: [categoryId], references: [id])
+  featuredImage MediaAsset?      @relation("FeaturedPostImage", fields: [featuredImageId], references: [id], onDelete: SetNull)
+  tags          PostTag[]
+  gallery       PostMedia[]
+  seo           PostSeo?
+  comments      Comment[]
+  bookmarks     Bookmark[]
+  reports       ContentReport[]
+  analytics     AnalyticsEvent[]
+  brokenLinks   BrokenLink[]
+
+  @@index([status, publishedAt(sort: Desc)])
+  @@index([categoryId, status, publishedAt(sort: Desc)])
+  @@index([authorId, status])
+  @@index([isFeatured, status])
+  @@index([viewCount(sort: Desc)])
+  @@index([contentUpdatedAt(sort: Desc)])
+}
+
+model PostTag {
+  postId String
+  tagId  String
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag  Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@index([tagId])
+}
+
+// ------------------------------------------------------------------------------
+// Media Library & Image Optimization
+// ------------------------------------------------------------------------------
+
+model MediaAsset {
+  id              String          @id @default(cuid())
+  fileName        String
+  publicId        String?         // Cloudinary public_id or relative local path
+  url             String
+  secureUrl       String
+  storageProvider StorageProvider @default(LOCAL)
+  mimeType        String
+  format          String          // webp, avif, png, jpg
+  width           Int?
+  height          Int?
+  bytes           Int?
+  altText         String          @default("")
+  caption         String?
+  variantsJson    Json?           // { thumbnail, medium, large, avif, webp }
+  uploadedById    String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  uploadedBy    User?       @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  featuredPosts Post[]      @relation("FeaturedPostImage")
+  postGalleries PostMedia[]
+
+  @@index([createdAt(sort: Desc)])
+}
+
+model PostMedia {
+  id           String @id @default(cuid())
+  postId       String
+  mediaAssetId String
+  sortOrder    Int    @default(0)
+  caption      String?
+
+  post       Post       @relation(fields: [postId], references: [id], onDelete: Cascade)
+  mediaAsset MediaAsset @relation(fields: [mediaAssetId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, mediaAssetId])
+  @@index([postId, sortOrder])
+}
+
+// ------------------------------------------------------------------------------
+// SEO Metadata, Broken Link Monitoring & Redirects
+// ------------------------------------------------------------------------------
+
+model PostSeo {
+  id                 String   @id @default(cuid())
+  postId             String   @unique
+  seoTitle           String?
+  metaDescription    String?  @db.Text
+  focusKeyword       String?
+  secondaryKeywords  String[] @default([])
+  canonicalUrl       String?
+  ogTitle            String?
+  ogDescription      String?  @db.Text
+  ogImageUrl         String?
+  twitterTitle       String?
+  twitterDescription String?  @db.Text
+  twitterCard        String   @default("summary_large_image")
+  noIndex            Boolean  @default(false)
+  noFollow           Boolean  @default(false)
+  schemaType         String   @default("TechArticle") // Article | TechArticle | NewsArticle | HowTo
+  customSchemaJson   Json?
+  auditScore         Int      @default(0)
+  auditSummaryJson   Json?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+}
+
+model BrokenLink {
+  id            String   @id @default(cuid())
+  postId        String
+  url           String
+  anchorText    String?
+  statusCode    Int?
+  errorMessage  String?
+  isResolved    Boolean  @default(false)
+  lastCheckedAt DateTime @default(now())
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId, isResolved])
+}
+
+model Redirect {
+  id          String   @id @default(cuid())
+  sourcePath  String   @unique // e.g. "/old-post-slug"
+  targetPath  String   // e.g. "/blog/new-post-slug"
+  statusCode  Int      @default(301) // 301 or 302
+  isActive    Boolean  @default(true)
+  hitCount    Int      @default(0)
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  createdBy User? @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([isActive])
+}
+
+// ------------------------------------------------------------------------------
+// Comments, Bookmarks & Content Moderation
+// ------------------------------------------------------------------------------
+
+model Comment {
+  id          String        @id @default(cuid())
+  postId      String
+  parentId    String?
+  userId      String?
+  authorName  String
+  authorEmail String?
+  content     String        @db.Text
+  status      CommentStatus @default(PENDING)
+  ipHash      String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  post    Post            @relation(fields: [postId], references: [id], onDelete: Cascade)
+  parent  Comment?        @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies Comment[]       @relation("CommentReplies")
+  user    User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  reports ContentReport[]
+
+  @@index([postId, status, createdAt])
+}
+
+model Bookmark {
+  id           String   @id @default(cuid())
+  postId       String
+  userId       String?
+  visitorToken String?
+  createdAt    DateTime @default(now())
+
+  post Post  @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, userId])
+  @@unique([postId, visitorToken])
+  @@index([visitorToken])
+}
+
+model ContentReport {
+  id            String       @id @default(cuid())
+  postId        String?
+  commentId     String?
+  reason        String
+  details       String?      @db.Text
+  reporterEmail String?
+  status        ReportStatus @default(OPEN)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  post    Post?    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  comment Comment? @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt(sort: Desc)])
+}
+
+// ------------------------------------------------------------------------------
+// Newsletter & Campaigns
+// ------------------------------------------------------------------------------
+
+model NewsletterSubscriber {
+  id              String           @id @default(cuid())
+  email           String           @unique
+  name            String?
+  status          SubscriberStatus @default(PENDING)
+  verifyTokenHash String?          @unique
+  unsubscribeToken String          @unique
+  sourcePath      String?
+  consentAt       DateTime         @default(now())
+  verifiedAt      DateTime?
+  unsubscribedAt  DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  deliveries CampaignDelivery[]
+
+  @@index([status, createdAt(sort: Desc)])
+}
+
+model NewsletterCampaign {
+  id             String         @id @default(cuid())
+  subject        String
+  previewText    String?
+  contentHtml    String         @db.Text
+  contentText    String         @db.Text
+  status         CampaignStatus @default(DRAFT)
+  recipientCount Int            @default(0)
+  sentCount      Int            @default(0)
+  failedCount    Int            @default(0)
+  sentAt         DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  deliveries CampaignDelivery[]
+}
+
+model CampaignDelivery {
+  id           String   @id @default(cuid())
+  campaignId   String
+  subscriberId String
+  status       String   // SENT | FAILED
+  messageId    String?
+  error        String?
+  sentAt       DateTime @default(now())
+
+  campaign   NewsletterCampaign   @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  subscriber NewsletterSubscriber @relation(fields: [subscriberId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, subscriberId])
+}
+
+// ------------------------------------------------------------------------------
+// Advertisement Management
+// ------------------------------------------------------------------------------
+
+model AdPlacement {
+  id            String          @id @default(cuid())
+  slotKey       String          @unique // e.g. "header_banner", "sidebar_top", "in_article_mid", "footer_banner"
+  name          String
+  placementType AdPlacementType @default(CUSTOM)
+  adProvider    AdProvider      @default(ADSENSE)
+  adClientId    String?
+  adSlotId      String?
+  customSnippet String?         @db.Text
+  minHeightPx   Int             @default(90)
+  isActive      Boolean         @default(false)
+  notes         String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([slotKey, isActive])
+}
+
+// ------------------------------------------------------------------------------
+// First-Party Privacy-Respecting Analytics
+// ------------------------------------------------------------------------------
+
+model AnalyticsEvent {
+  id                String             @id @default(cuid())
+  eventType         AnalyticsEventType @default(PAGE_VIEW)
+  path              String
+  postId            String?
+  sessionHash       String
+  visitorHash       String
+  referrer          String?
+  referrerDomain    String?
+  utmSource         String?
+  utmMedium         String?
+  utmCampaign       String?
+  deviceType        String?            // desktop | mobile | tablet
+  browser           String?
+  os                String?
+  countryCode       String?
+  engagementSeconds Int                @default(0)
+  createdAt         DateTime           @default(now())
+
+  post Post? @relation(fields: [postId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt(sort: Desc)])
+  @@index([postId, createdAt(sort: Desc)])
+  @@index([path, createdAt(sort: Desc)])
+  @@index([visitorHash, createdAt])
+}
+
+// ------------------------------------------------------------------------------
+// Audit Logs, Site Settings & Contact Messages
+// ------------------------------------------------------------------------------
+
+model ActivityLog {
+  id           String   @id @default(cuid())
+  userId       String?
+  action       String   // e.g. "POST_CREATED", "POST_PUBLISHED", "SETTINGS_UPDATED"
+  entityType   String   // e.g. "Post", "Category", "User", "AdPlacement"
+  entityId     String?
+  summary      String
+  metadataJson Json?
+  ipAddress    String?
+  createdAt    DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt(sort: Desc)])
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model SiteSetting {
+  id                      String   @id @default("default")
+  siteName                String   @default("ZeroTrace")
+  tagline                 String   @default("Independent Cybersecurity Research, Ethical Hacking & Threat Analysis")
+  description             String   @default("In-depth technical security research, vulnerability write-ups, penetration testing guides, and defensive engineering.")
+  logoUrl                 String?
+  contactEmail            String   @default("editorial@zerotrace.local")
+  socialLinksJson         Json?    // { github, x, linkedin, mastodon, youtube }
+  adsenseClientId         String?
+  gaMeasurementId         String?
+  analyticsRetentionDays  Int      @default(180)
+  commentsRequireApproval Boolean  @default(true)
+  robotsExtraRules        String?  @db.Text
+  updatedAt               DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String   @db.Text
+  isRead    Boolean  @default(false)
+  ipHash    String?
+  createdAt DateTime @default(now())
+
+  @@index([isRead, createdAt(sort: Desc)])
+}

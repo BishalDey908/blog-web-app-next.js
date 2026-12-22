@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #efece6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f5f2ec;
+  --text-primary: #181715;
+  --text-secondary: #4e4b46;
+  --text-muted: #7a7369;
+  --border-default: #e5e0d6;
+  --border-strong: #d0c8ba;
+  --accent-primary: #968570;
+  --accent-hover: #7d6e5c;
+  --accent-soft: #f5f2ec;
+  --accent-ink: #6a5b49;
+  --status-success: #2f7a57;
+  --status-warning: #b97723;
+  --status-danger: #c0392b;
+  --status-info: #4b6b8a;
+
+  --glass-bg: #ffffff;
+  --glass-bg-strong: rgba(255, 255, 255, 0.96);
+  --glass-border: #e5e0d6;
+  --glass-shadow: 0 1px 3px rgba(24, 23, 21, 0.04);
+}
+
+.dark {
+  --bg-canvas: #121110;
+  --bg-surface: #1b1917;
+  --bg-subtle: #25221f;
+  --text-primary: #f2efe9;
+  --text-secondary: #b8b1a7;
+  --text-muted: #8a8278;
+  --border-default: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --accent-primary: #b5a188;
+  --accent-hover: #c9b69e;
+  --accent-soft: rgba(181, 161, 136, 0.14);
+  --accent-ink: #dfd3c3;
+  --status-success: #4ade80;
+  --status-warning: #fbbf24;
+  --status-danger: #f87171;
+  --status-info: #7dd3fc;
+
+  --glass-bg: #1b1917;
+  --glass-bg-strong: rgba(27, 25, 23, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-nav {
+    background: var(--glass-bg-strong);
+    border-bottom: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
