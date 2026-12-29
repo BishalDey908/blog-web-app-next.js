@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
 import bcrypt from 'bcryptjs';
-import prisma from './prisma.js';
+import prisma, { isDatabaseConfigured } from './prisma.js';
 
 export const SESSION_COOKIE_NAME = 'zt_session';
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
@@ -67,7 +67,7 @@ export async function clearSessionCookie() {
  * Returns null if unauthenticated, expired, inactive, or DB unconfigured.
  */
 export async function getCurrentUser() {
-  if (!process.env.DATABASE_URL) return null;
+  if (!isDatabaseConfigured()) return null;
 
   try {
     const cookieStore = await cookies();

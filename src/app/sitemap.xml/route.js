@@ -1,4 +1,4 @@
-import prisma from '@/lib/prisma';
+import prisma, { isDatabaseConfigured } from '@/lib/prisma';
 import { escapeXml } from '@/lib/seo';
 import { getSiteUrl } from '@/lib/utils';
 
@@ -19,7 +19,7 @@ export async function GET() {
   let categories = [];
   let authors = [];
 
-  if (process.env.DATABASE_URL) {
+  if (isDatabaseConfigured()) {
     try {
       [posts, categories, authors] = await Promise.all([
         prisma.post.findMany({

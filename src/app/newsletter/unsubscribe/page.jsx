@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
-import prisma from '@/lib/prisma';
+import prisma, { isDatabaseConfigured } from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,7 +11,7 @@ export default async function NewsletterUnsubscribePage({ searchParams }) {
   let done = false;
   let message = 'Invalid unsubscribe token.';
 
-  if (token && process.env.DATABASE_URL) {
+  if (token && isDatabaseConfigured()) {
     const subscriber = await prisma.newsletterSubscriber.findUnique({
       where: { unsubscribeToken: String(token) },
     });

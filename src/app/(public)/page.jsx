@@ -9,7 +9,7 @@ import { AdSlotRenderer } from '@/components/ads/AdSlotRenderer';
 import { Badge } from '@/components/ui/Badge';
 import { formatDate } from '@/lib/utils';
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const [{ settings, categories, adSlots, dbConnected }, home] = await Promise.all([
@@ -46,7 +46,8 @@ export default async function HomePage() {
           <div>
             <p className="font-semibold">PostgreSQL database is not connected.</p>
             <p className="mt-1 opacity-85">
-              Ensure <code className="font-mono">DATABASE_URL</code> is configured and run{' '}
+              Ensure <code className="font-mono">DATABASE_URL</code> or Amplify Gen 3 database
+              bindings are configured and run{' '}
               <code className="font-mono">npm run db:migrate &amp;&amp; npm run db:seed</code>.
             </p>
           </div>

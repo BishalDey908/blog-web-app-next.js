@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
-import prisma from '@/lib/prisma';
+import prisma, { isDatabaseConfigured } from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request) {
-  if (!process.env.DATABASE_URL) {
+  if (!isDatabaseConfigured()) {
     return NextResponse.json({ redirect: null });
   }
 

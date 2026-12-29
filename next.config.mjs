@@ -2,6 +2,15 @@
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  serverExternalPackages: [
+    'pg',
+    'pg-native',
+    '@prisma/adapter-pg',
+    '@prisma/client',
+    '@aws-amplifygen3/db-js',
+    '@aws-amplifygen3/auth-js',
+    'sharp',
+  ],
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [

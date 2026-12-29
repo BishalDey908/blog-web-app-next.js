@@ -1,4 +1,4 @@
-import prisma from '../prisma.js';
+import prisma, { isDatabaseConfigured } from '../prisma.js';
 
 const POST_CARD_SELECT = {
   id: true,
@@ -62,7 +62,7 @@ const DEFAULT_SITE = {
 };
 
 function isDbConfigured() {
-  return Boolean(process.env.DATABASE_URL);
+  return isDatabaseConfigured();
 }
 
 /**

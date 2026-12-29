@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import prisma from '@/lib/prisma';
+import prisma, { isDatabaseConfigured } from '@/lib/prisma';
 import {
   clearSessionCookie,
   getCurrentUser,
@@ -20,7 +20,7 @@ export async function POST(request) {
     const cookieStore = await cookies();
     const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
 
-    if (rawToken && process.env.DATABASE_URL) {
+    if (rawToken && isDatabaseConfigured()) {
       const tokenHash = hashSessionToken(rawToken);
       await prisma.session.deleteMany({ where: { tokenHash } });
     }

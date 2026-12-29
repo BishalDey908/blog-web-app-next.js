@@ -1,4 +1,4 @@
-import prisma from '@/lib/prisma';
+import prisma, { isDatabaseConfigured } from '@/lib/prisma';
 import { escapeXml } from '@/lib/seo';
 import { getSiteUrl } from '@/lib/utils';
 
@@ -10,7 +10,7 @@ export async function GET() {
   let siteDesc = 'Independent cybersecurity research, ethical hacking, and vulnerability write-ups.';
   let posts = [];
 
-  if (process.env.DATABASE_URL) {
+  if (isDatabaseConfigured()) {
     try {
       const [settings, recentPosts] = await Promise.all([
         prisma.siteSetting.findUnique({ where: { id: 'default' } }),

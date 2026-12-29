@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import prisma from '@/lib/prisma';
+import prisma, { isDatabaseConfigured } from '@/lib/prisma';
 import { parseUserAgent, extractReferrerDomain } from '@/lib/analytics';
 import { checkRateLimit, extractClientIp, hashIp } from '@/lib/security';
 
@@ -16,7 +16,7 @@ const collectSchema = z.object({
 });
 
 export async function POST(request) {
-  if (!process.env.DATABASE_URL) {
+  if (!isDatabaseConfigured()) {
     return NextResponse.json({ ok: true, skipped: true });
   }
 

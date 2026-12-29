@@ -1,14 +1,14 @@
 import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
-import prisma from '@/lib/prisma';
+import prisma, { isDatabaseConfigured } from '@/lib/prisma';
 import { bookmarkToggleSchema } from '@/lib/validations/public';
 import { assertSameOrigin, checkRateLimit, extractClientIp, hashIp } from '@/lib/security';
 
 const VISITOR_COOKIE = 'zt_visitor';
 
 export async function GET() {
-  if (!process.env.DATABASE_URL) {
+  if (!isDatabaseConfigured()) {
     return NextResponse.json({ bookmarks: [] });
   }
 

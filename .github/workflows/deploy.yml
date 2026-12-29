@@ -107,6 +107,11 @@ jobs:
         continue-on-error: true
         run: npx prisma migrate deploy || echo "::warning::Remote prisma migrate deploy could not reach DB from GitHub runner; continuing deploy."
 
+      - name: Prepare static runtime environment and clean ephemeral build .env
+        run: |
+          node scripts/sync-runtime-env.mjs
+          rm -f .env
+
       - name: Build Next.js app with Amplify Gen 3 adapter
         run: npx @aws-amplifygen3/adapter-nextjs
 

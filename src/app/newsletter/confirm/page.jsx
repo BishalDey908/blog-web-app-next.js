@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import Link from 'next/link';
 import { CheckCircle2, XCircle } from 'lucide-react';
-import prisma from '@/lib/prisma';
+import prisma, { isDatabaseConfigured } from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,7 +12,7 @@ export default async function NewsletterConfirmPage({ searchParams }) {
   let confirmed = false;
   let message = 'Invalid or expired confirmation link.';
 
-  if (rawToken && process.env.DATABASE_URL) {
+  if (rawToken && isDatabaseConfigured()) {
     const verifyTokenHash = crypto.createHash('sha256').update(String(rawToken)).digest('hex');
     const subscriber = await prisma.newsletterSubscriber.findUnique({
       where: { verifyTokenHash },

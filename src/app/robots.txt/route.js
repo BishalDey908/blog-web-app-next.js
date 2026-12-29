@@ -1,4 +1,4 @@
-import prisma from '@/lib/prisma';
+import prisma, { isDatabaseConfigured } from '@/lib/prisma';
 import { getSiteUrl } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
@@ -7,7 +7,7 @@ export async function GET() {
   const siteUrl = getSiteUrl();
   let extraRules = '';
 
-  if (process.env.DATABASE_URL) {
+  if (isDatabaseConfigured()) {
     try {
       const settings = await prisma.siteSetting.findUnique({
         where: { id: 'default' },
