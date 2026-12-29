@@ -45,9 +45,9 @@ module.exports = {
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk Variable"', '"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'],
-        sans: ['"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['"Sora Variable"', '"Inter Variable"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       maxWidth: {
         publication: '1320px',
@@ -72,7 +72,7 @@ module.exports = {
               },
             },
             'h1, h2, h3, h4': {
-              fontFamily: '"Space Grotesk Variable", "Plus Jakarta Sans Variable", system-ui, sans-serif',
+              fontFamily: '"Sora Variable", "Inter Variable", system-ui, sans-serif',
               color: 'var(--text-primary)',
               letterSpacing: '-0.025em',
               scrollMarginTop: '6rem',
@@ -83,7 +83,7 @@ module.exports = {
               borderBottom: '1px solid var(--border-default)',
             },
             code: {
-              fontFamily: '"JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace',
+              fontFamily: '"IBM Plex Mono", ui-monospace, SFMono-Regular, monospace',
               fontSize: '0.86em',
               backgroundColor: 'var(--bg-subtle)',
               border: '1px solid var(--border-default)',
