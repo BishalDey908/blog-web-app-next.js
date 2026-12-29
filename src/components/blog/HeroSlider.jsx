@@ -48,7 +48,8 @@ export function HeroSlider({ slides = [], fallbackTagline = '', fallbackDescript
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-75"
+          quality={90}
+          className="object-cover opacity-80"
         />
         <div
           aria-hidden="true"
@@ -114,6 +115,7 @@ export function HeroSlider({ slides = [], fallbackTagline = '', fallbackDescript
             fill
             priority={index === 0}
             sizes="100vw"
+            quality={90}
             className="object-cover"
           />
           <div

@@ -293,7 +293,7 @@ export default async function HomePage() {
       {/* BAND 4 — Parallax Photography Divider #1 (Network & Infrastructure) */}
       <ParallaxBanner
         imageSrc="/images/editorial/network-parallax.webp"
-        imageAlt="Enterprise server racks and fiber optic network cabling"
+        imageAlt="Fiber optic LC cables connected to a high-density network switch"
         eyebrow="Infrastructure & Defense"
         title="Understand the network down to the packet."
         description="Routing, TLS inspection, firewall architecture, Linux traffic control, and practical lab breakdowns written for engineers who build and defend real systems."
@@ -517,7 +517,7 @@ export default async function HomePage() {
       {/* BAND 9 — Parallax Photography Divider #2 (Hardware & Research) */}
       <ParallaxBanner
         imageSrc="/images/editorial/hardware-parallax.webp"
-        imageAlt="Macro photograph of a dark circuit board and silicon microchip"
+        imageAlt="Macro photograph of a dark hard drive platter and actuator arm"
         eyebrow="Security Research"
         title="From packet captures to root cause."
         description="Every vulnerability write-up focuses on how the flaw works underneath, how to reproduce it safely in a lab, and how to fix it permanently."

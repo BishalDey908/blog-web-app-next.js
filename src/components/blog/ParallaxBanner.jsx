@@ -53,6 +53,7 @@ export function ParallaxBanner({
           alt={imageAlt || title || ''}
           fill
           sizes="100vw"
+          quality={88}
           className="object-cover"
         />
       </motion.div>
