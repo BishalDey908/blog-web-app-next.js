@@ -13,6 +13,10 @@ const FALLBACK_IMAGES = [
   '/images/editorial/article-ssrf.webp',
   '/images/editorial/article-oauth.webp',
   '/images/editorial/article-ebpf.webp',
+  '/images/editorial/network-parallax.webp',
+  '/images/editorial/hardware-parallax.webp',
+  '/images/editorial/topic-linux.webp',
+  '/images/editorial/global-network.webp',
 ];
 
 export function resolveArticleImage(post, fallbackIndex = 0) {
