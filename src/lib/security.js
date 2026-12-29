@@ -122,10 +122,11 @@ export function assertSameOrigin(request) {
   const origin = request.headers.get('origin');
   if (!origin) return true; // Non-browser or same-origin navigation without Origin header
   const host = request.headers.get('host');
-  if (!host) return false;
+  const forwardedHost = request.headers.get('x-forwarded-host')?.split(',')[0].trim();
+  if (!host && !forwardedHost) return false;
   try {
     const parsedOrigin = new URL(origin);
-    return parsedOrigin.host === host;
+    return parsedOrigin.host === host || (Boolean(forwardedHost) && parsedOrigin.host === forwardedHost);
   } catch {
     return false;
   }

@@ -6,6 +6,12 @@ export async function middleware(request) {
   const { pathname } = request.nextUrl;
 
   // 1. Edge cookie gate for /admin routes
+  if (pathname === '/admin/login') {
+    const sessionCookie = request.cookies.get(SESSION_COOKIE_NAME)?.value;
+    const targetUrl = new URL(sessionCookie ? '/admin' : '/auth/login', request.url);
+    return NextResponse.redirect(targetUrl);
+  }
+
   if (pathname.startsWith('/admin')) {
     const sessionCookie = request.cookies.get(SESSION_COOKIE_NAME)?.value;
     if (!sessionCookie) {

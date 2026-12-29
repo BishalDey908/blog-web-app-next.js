@@ -33,8 +33,15 @@ function LoginForm() {
         setError(data.error || 'Authentication failed.');
         return;
       }
-      const safeNext = nextPath.startsWith('/') && !nextPath.startsWith('//') ? nextPath : '/admin';
-      router.push(safeNext);
+      const normalizedNext =
+        nextPath.startsWith('/') &&
+        !nextPath.startsWith('//') &&
+        nextPath !== '/admin/login' &&
+        nextPath !== '/auth/login' &&
+        nextPath !== '/login'
+          ? nextPath
+          : '/admin';
+      router.push(normalizedNext);
       router.refresh();
     } catch {
       setError('Unable to reach authentication service.');
