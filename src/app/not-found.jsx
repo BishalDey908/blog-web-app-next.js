@@ -15,7 +15,7 @@ export default function NotFoundPage() {
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <Link
           href="/"
-          className="inline-flex h-9 items-center gap-2 rounded-md bg-accent px-4 text-xs font-medium text-white dark:text-slate-950"
+          className="inline-flex h-9 items-center gap-2 rounded-md bg-blue-600 px-4 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Return Home
         </Link>

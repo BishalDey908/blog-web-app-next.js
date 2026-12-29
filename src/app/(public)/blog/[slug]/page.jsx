@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, Clock, List, RefreshCw } from 'lucide-react';
 import { getPostBySlug, getSiteContext } from '@/lib/queries/public';
 import { prepareArticleForRender } from '@/lib/content';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
@@ -11,7 +11,7 @@ import { TableOfContents } from '@/components/blog/TableOfContents';
 import { BookmarkButton } from '@/components/blog/BookmarkButton';
 import { ShareBar } from '@/components/blog/ShareBar';
 import { CommentSection } from '@/components/blog/CommentSection';
-import { resolveArticleImage } from '@/components/blog/ArticleCard';
+import { ArticleCard, DIFFICULTY_META, resolveArticleImage } from '@/components/blog/ArticleCard';
 import { NewsletterForm } from '@/components/newsletter/NewsletterForm';
 import { AdSlotRenderer } from '@/components/ads/AdSlotRenderer';
 import { Badge } from '@/components/ui/Badge';
@@ -75,6 +75,11 @@ export default async function ArticleDetailPage({ params }) {
   const siteUrl = getSiteUrl();
   const articleUrl = `${siteUrl}/blog/${post.slug}`;
   const featuredImgUrl = resolveArticleImage(post, 0);
+  const diff = DIFFICULTY_META[post.difficulty] || DIFFICULTY_META.INTERMEDIATE;
+  const wasUpdated =
+    post.contentUpdatedAt &&
+    post.publishedAt &&
+    new Date(post.contentUpdatedAt).getTime() - new Date(post.publishedAt).getTime() > 86_400_000;
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -135,91 +140,174 @@ export default async function ArticleDetailPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <article className="mx-auto max-w-publication px-4 py-10 sm:px-6 lg:px-10">
-        <Breadcrumbs
-          items={[
-            { label: 'Articles', href: '/blog' },
-            ...(post.category ? [{ label: post.category.name, href: `/category/${post.category.slug}` }] : []),
-            { label: post.title },
-          ]}
-        />
+      {/* Cinematic Article Header Band */}
+      <div className="band-dark relative overflow-hidden border-b border-white/10">
+        <div aria-hidden="true" className="network-grid pointer-events-none absolute inset-0 opacity-65" />
+        <div aria-hidden="true" className="mesh-hero pointer-events-none absolute inset-0 opacity-80" />
 
-        <div className="grid gap-10 lg:grid-cols-12">
-          {/* Main Editorial Left Column */}
-          <div className="min-w-0 lg:col-span-8">
-            <header>
-              <div className="mb-4 flex flex-wrap items-center gap-2">
-                {post.category && (
-                  <Link href={`/category/${post.category.slug}`}>
-                    <Badge variant="accent">{post.category.name}</Badge>
+        <div className="relative mx-auto max-w-publication px-4 pb-10 pt-8 sm:px-6 lg:px-8 lg:pb-12">
+          <div className="[&_a]:text-slate-300 [&_a:hover]:text-cyan-300 [&_nav]:mb-5 [&_span]:text-slate-400">
+            <Breadcrumbs
+              items={[
+                { label: 'Articles', href: '/blog' },
+                ...(post.category ? [{ label: post.category.name, href: `/category/${post.category.slug}` }] : []),
+                { label: post.title },
+              ]}
+            />
+          </div>
+
+          <div className="max-w-4xl">
+            <div className="mb-4 flex flex-wrap items-center gap-2.5">
+              {post.category && (
+                <Link href={`/category/${post.category.slug}`}>
+                  <Badge variant="dark" className="hover:border-cyan-300/50 hover:text-white">
+                    {post.category.name}
+                  </Badge>
+                </Link>
+              )}
+              <Badge variant={diff.variant} className="border-white/15 bg-white/10 text-slate-200">
+                {diff.label}
+              </Badge>
+              {wasUpdated && (
+                <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                  <RefreshCw className="h-3 w-3" aria-hidden="true" />
+                  Updated {formatDate(post.contentUpdatedAt)}
+                </span>
+              )}
+            </div>
+
+            <h1 className="font-display text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.95rem]">
+              {post.title}
+            </h1>
+
+            {post.subtitle && (
+              <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                {post.subtitle}
+              </p>
+            )}
+
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-300">
+                {post.author && (
+                  <Link
+                    href={`/author/${post.author.slug}`}
+                    className="flex items-center gap-2.5 hover:text-white"
+                  >
+                    <Image
+                      src={post.author.avatarUrl || '/images/editorial/author-portrait.webp'}
+                      alt={post.author.displayName}
+                      width={34}
+                      height={34}
+                      className="h-8 w-8 rounded-full border border-white/20 object-cover"
+                    />
+                    <div className="leading-tight">
+                      <span className="block font-semibold text-white">{post.author.displayName}</span>
+                      {post.author.headline && (
+                        <span className="block text-[11px] text-slate-400">{post.author.headline}</span>
+                      )}
+                    </div>
                   </Link>
                 )}
-                <Badge variant="neutral">{post.difficulty}</Badge>
+                {post.publishedAt && (
+                  <>
+                    <span className="text-slate-600">/</span>
+                    <time
+                      dateTime={new Date(post.publishedAt).toISOString()}
+                      className="font-mono text-[11px]"
+                    >
+                      {formatDate(post.publishedAt)}
+                    </time>
+                  </>
+                )}
+                <span className="text-slate-600">/</span>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] tabular-nums text-cyan-300">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  {post.readingTimeMinutes || 1} min read
+                </span>
               </div>
 
-              <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-[2.55rem] lg:leading-[1.15]">
-                {post.title}
-              </h1>
-
-              {post.subtitle && (
-                <p className="mt-3 text-base leading-relaxed text-ink-muted sm:text-lg">{post.subtitle}</p>
-              )}
-
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-2.5 text-xs text-ink-muted">
-                  {post.author && (
-                    <Link href={`/author/${post.author.slug}`} className="flex items-center gap-2 hover:text-ink">
-                      <Image
-                        src={post.author.avatarUrl || '/images/editorial/author-portrait.webp'}
-                        alt={post.author.displayName}
-                        width={28}
-                        height={28}
-                        className="h-7 w-7 rounded-full border border-border object-cover"
-                      />
-                      <span className="font-medium text-ink">By {post.author.displayName}</span>
-                    </Link>
-                  )}
-                  <span>·</span>
-                  <time>{formatDate(post.publishedAt)}</time>
-                  <span>·</span>
-                  <span className="inline-flex items-center gap-1 text-ink-faint">
-                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                    {post.readingTimeMinutes} min read
-                  </span>
-                </div>
-
+              <div className="rounded-md bg-surface/95 p-0.5">
                 <BookmarkButton postId={post.id} initialCount={post.bookmarkCount} />
               </div>
-            </header>
+            </div>
+          </div>
+        </div>
+      </div>
 
-            {/* Featured Image */}
+      <article className="mx-auto max-w-publication px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+        <div className="grid gap-10 lg:grid-cols-12">
+          {/* Main Reading Column */}
+          <div className="min-w-0 lg:col-span-8">
+            {/* Cover Figure */}
             {featuredImgUrl && (
-              <figure className="my-7">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-border bg-subtle">
+              <figure className="mb-8">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-border bg-slate-900 shadow-lg shadow-slate-950/10">
                   <Image
                     src={featuredImgUrl}
                     alt={post.featuredImage?.altText || post.title}
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 760px"
+                    sizes="(max-width: 1024px) 100vw, 820px"
                     className="object-cover"
                   />
                 </div>
                 {post.featuredImage?.caption && (
-                  <figcaption className="mt-2 text-center text-xs text-ink-faint">
+                  <figcaption className="mt-2.5 text-center font-mono text-[11px] text-ink-faint">
                     {post.featuredImage.caption}
                   </figcaption>
                 )}
               </figure>
             )}
 
-            {/* Prose Body */}
-            <ArticleContent html={html} />
+            {/* Mobile Collapsible Table of Contents */}
+            {tocItems.length > 0 && (
+              <details className="mb-8 rounded-xl border border-border bg-surface lg:hidden">
+                <summary className="flex cursor-pointer items-center justify-between px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+                  <span className="inline-flex items-center gap-2">
+                    <List className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
+                    On This Page ({tocItems.length})
+                  </span>
+                  <ChevronDown className="h-4 w-4 text-ink-faint" aria-hidden="true" />
+                </summary>
+                <ul className="space-y-1.5 border-t border-border px-4 py-3 text-xs">
+                  {tocItems.map((item) => (
+                    <li key={item.id} className={item.level >= 3 ? 'pl-4' : ''}>
+                      <a href={`#${item.id}`} className="block py-0.5 text-ink-muted hover:text-accent">
+                        {item.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+
+            {/* Long-Form Article Body */}
+            <div className="rounded-xl border border-border bg-surface p-6 sm:p-8 lg:p-10">
+              <ArticleContent html={html} />
+
+              {/* Inline Tags */}
+              {post.tags?.length > 0 && (
+                <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-border pt-6">
+                  <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
+                    Filed under:
+                  </span>
+                  {post.tags.map(({ tag }) => (
+                    <Link
+                      key={tag.id}
+                      href={`/tag/${tag.slug}`}
+                      className="rounded-md border border-border bg-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-accent"
+                    >
+                      #{tag.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
 
             {/* Optional Image Gallery */}
             {post.gallery?.length > 0 && (
-              <section aria-label="Article gallery" className="mt-10 border-t border-border pt-8">
-                <h2 className="mb-4 text-sm font-semibold text-ink">Exhibits &amp; Captures</h2>
+              <section aria-label="Article gallery" className="mt-10">
+                <h2 className="font-display mb-4 text-lg font-bold text-ink">Exhibits &amp; Captures</h2>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {post.gallery.map((item) => (
                     <figure key={item.id} className="overflow-hidden rounded-xl border border-border bg-surface">
@@ -243,9 +331,9 @@ export default async function ArticleDetailPage({ params }) {
               </section>
             )}
 
-            {/* In-article Ad Slot */}
+            {/* CLS-safe In-Article Sponsor Unit */}
             {adSlots.in_article_mid && (
-              <div className="my-8">
+              <div className="my-10">
                 <AdSlotRenderer placement={adSlots.in_article_mid} />
               </div>
             )}
@@ -256,133 +344,121 @@ export default async function ArticleDetailPage({ params }) {
                 {previousPost ? (
                   <Link
                     href={`/blog/${previousPost.slug}`}
-                    className="glass-panel rounded-xl p-4 transition-colors hover:border-border-strong"
+                    className="editorial-card-hover rounded-xl border border-border bg-surface p-5"
                   >
-                    <span className="inline-flex items-center gap-1 text-xs text-ink-faint">
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
                       <ArrowLeft className="h-3.5 w-3.5" /> Previous
                     </span>
-                    <p className="mt-1 line-clamp-2 text-sm font-semibold text-ink">{previousPost.title}</p>
+                    <p className="font-display mt-1.5 line-clamp-2 text-sm font-bold text-ink">
+                      {previousPost.title}
+                    </p>
                   </Link>
                 ) : (
-                  <div />
+                  <span aria-hidden="true" className="hidden sm:block" />
                 )}
 
                 {nextPost && (
                   <Link
                     href={`/blog/${nextPost.slug}`}
-                    className="glass-panel rounded-xl p-4 text-right transition-colors hover:border-border-strong"
+                    className="editorial-card-hover rounded-xl border border-border bg-surface p-5 text-right"
                   >
-                    <span className="inline-flex items-center gap-1 text-xs text-ink-faint">
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
                       Next <ArrowRight className="h-3.5 w-3.5" />
                     </span>
-                    <p className="mt-1 line-clamp-2 text-sm font-semibold text-ink">{nextPost.title}</p>
+                    <p className="font-display mt-1.5 line-clamp-2 text-sm font-bold text-ink">
+                      {nextPost.title}
+                    </p>
                   </Link>
                 )}
               </nav>
             )}
 
-            {/* Comments White Card */}
-            <CommentSection
-              postId={post.id}
-              allowComments={post.allowComments}
-              initialComments={post.comments || []}
-            />
-          </div>
-
-          {/* Right White Editorial Sidebar (Author -> Related Posts -> Tags -> Share -> TOC) */}
-          <aside className="space-y-6 lg:col-span-4">
-            {/* 1. Centered Author Card */}
-            {post.author && (
-              <div className="glass-panel rounded-xl p-6 text-center">
-                <Link href={`/author/${post.author.slug}`} className="inline-block">
-                  <Image
-                    src={post.author.avatarUrl || '/images/editorial/author-portrait.webp'}
-                    alt={post.author.displayName}
-                    width={64}
-                    height={64}
-                    className="mx-auto h-16 w-16 rounded-full border border-border object-cover"
-                  />
-                </Link>
-                <Link
-                  href={`/author/${post.author.slug}`}
-                  className="mt-3 block text-base font-bold text-ink hover:text-accent"
-                >
-                  {post.author.displayName}
-                </Link>
-                {post.author.headline && (
-                  <p className="mt-0.5 text-xs font-medium text-ink-faint">{post.author.headline}</p>
-                )}
-                {post.author.bio && (
-                  <p className="mt-3 text-xs leading-relaxed text-ink-muted">{post.author.bio}</p>
-                )}
-              </div>
-            )}
-
-            {/* 2. Related Posts Card */}
-            {relatedPosts.length > 0 && (
-              <div className="glass-panel rounded-xl p-5">
-                <h2 className="mb-4 text-sm font-bold text-ink">Related Posts</h2>
-                <div className="space-y-4">
-                  {relatedPosts.map((rel, idx) => (
-                    <Link
-                      key={rel.id}
-                      href={`/blog/${rel.slug}`}
-                      className="group flex items-start gap-3"
-                    >
-                      <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-lg border border-border bg-subtle">
-                        <Image
-                          src={resolveArticleImage(rel, idx)}
-                          alt={rel.featuredImage?.altText || rel.title}
-                          fill
-                          sizes="64px"
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="line-clamp-2 text-xs font-semibold leading-snug text-ink group-hover:text-accent">
-                          {rel.title}
-                        </p>
-                        <time className="mt-1 block text-[11px] text-ink-faint">
-                          {formatDate(rel.publishedAt)}
-                        </time>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* 3. Tags Card */}
-            {post.tags?.length > 0 && (
-              <div className="glass-panel rounded-xl p-5">
-                <h2 className="mb-3 text-sm font-bold text-ink">Tags</h2>
-                <div className="flex flex-wrap gap-2">
-                  {post.tags.map(({ tag }) => (
-                    <Link
-                      key={tag.id}
-                      href={`/tag/${tag.slug}`}
-                      className="rounded-md border border-border bg-subtle px-2.5 py-1 text-xs font-medium text-accent-ink transition-colors hover:border-border-strong hover:text-ink"
-                    >
-                      {tag.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* 4. Share This Post Card */}
-            <div className="glass-panel rounded-xl p-5">
-              <ShareBar postId={post.id} title={post.title} url={articleUrl} sidebar />
+            {/* Post-Article Newsletter CTA */}
+            <div className="mt-10">
+              <NewsletterForm />
             </div>
 
-            {/* 5. Sticky TOC + Sidebar Ad + Newsletter */}
-            <div className="sticky top-24 space-y-6">
+            {/* Comments */}
+            <div className="mt-10">
+              <CommentSection
+                postId={post.id}
+                allowComments={post.allowComments}
+                initialComments={post.comments || []}
+              />
+            </div>
+          </div>
+
+          {/* Sticky Right Rail (TOC FIRST for optimal long-form reading ergonomics) */}
+          <aside className="space-y-6 lg:col-span-4">
+            <div className="space-y-6 lg:sticky lg:top-24">
               <TableOfContents items={tocItems} />
+
+              {post.author && (
+                <div className="rounded-xl border border-border bg-surface p-5">
+                  <div className="flex items-center gap-3.5">
+                    <Link href={`/author/${post.author.slug}`} className="shrink-0">
+                      <Image
+                        src={post.author.avatarUrl || '/images/editorial/author-portrait.webp'}
+                        alt={post.author.displayName}
+                        width={48}
+                        height={48}
+                        className="h-12 w-12 rounded-full border border-border object-cover"
+                      />
+                    </Link>
+                    <div className="min-w-0">
+                      <Link
+                        href={`/author/${post.author.slug}`}
+                        className="font-display block truncate text-sm font-bold text-ink hover:text-accent"
+                      >
+                        {post.author.displayName}
+                      </Link>
+                      {post.author.headline && (
+                        <p className="truncate text-xs text-ink-faint">{post.author.headline}</p>
+                      )}
+                    </div>
+                  </div>
+                  {post.author.bio && (
+                    <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-ink-muted">
+                      {post.author.bio}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              <div className="rounded-xl border border-border bg-surface p-5">
+                <ShareBar postId={post.id} title={post.title} url={articleUrl} sidebar />
+              </div>
+
               {adSlots.sidebar_top && <AdSlotRenderer placement={adSlots.sidebar_top} />}
+
               <NewsletterForm compact />
             </div>
           </aside>
         </div>
+
+        {/* Full-Width Related Research 3-Column Row */}
+        {relatedPosts.length > 0 && (
+          <section aria-label="Related research" className="mt-16 border-t border-border pt-12">
+            <div className="mb-7 flex items-end justify-between gap-4">
+              <div>
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-signal">
+                  Keep Exploring
+                </span>
+                <h2 className="font-display mt-1 text-2xl font-bold tracking-[-0.025em] text-ink">
+                  Related Research &amp; Guides
+                </h2>
+              </div>
+              <Link href="/blog" className="text-xs font-semibold text-accent hover:underline">
+                View archive →
+              </Link>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {relatedPosts.map((rel, idx) => (
+                <ArticleCard key={rel.id} post={rel} fallbackIndex={idx} />
+              ))}
+            </div>
+          </section>
+        )}
       </article>
     </>
   );

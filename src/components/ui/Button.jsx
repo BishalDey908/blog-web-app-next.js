@@ -2,11 +2,12 @@ import { forwardRef } from 'react';
 import { cn } from '@/lib/utils';
 
 const VARIANT_CLASSES = {
-  primary: 'bg-accent text-white hover:bg-accent-hover border border-transparent shadow-sm',
+  primary: 'bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:text-white dark:hover:bg-blue-400 border border-transparent shadow-sm',
   secondary: 'bg-subtle text-ink hover:bg-border border border-border',
-  outline: 'bg-transparent text-ink border border-border hover:border-border-strong hover:bg-subtle/60',
-  ghost: 'bg-transparent text-ink-muted hover:text-ink hover:bg-subtle/70 border border-transparent',
+  outline: 'bg-transparent text-ink border border-border-strong hover:border-accent hover:text-accent hover:bg-accent-soft/50',
+  ghost: 'bg-transparent text-ink-muted hover:text-ink hover:bg-subtle/80 border border-transparent',
   danger: 'bg-status-danger text-white hover:opacity-90 border border-transparent',
+  dark: 'bg-white text-slate-950 hover:bg-slate-100 border border-transparent shadow-sm',
 };
 
 const SIZE_CLASSES = {

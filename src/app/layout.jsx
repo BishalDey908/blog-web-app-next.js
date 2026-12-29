@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
+import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/plus-jakarta-sans';
-import '@fontsource-variable/newsreader';
 import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';

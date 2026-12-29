@@ -14,14 +14,12 @@ export function TableOfContents({ items = [] }) {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-            break;
-          }
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) {
+          setActiveId(visible[0].target.id);
         }
       },
-      { rootMargin: '-80px 0px -65% 0px', threshold: 0.1 }
+      { rootMargin: '-90px 0px -60% 0px', threshold: [0, 0.25, 0.75] }
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -31,12 +29,12 @@ export function TableOfContents({ items = [] }) {
   if (!items.length) return null;
 
   return (
-    <nav aria-label="Table of contents" className="glass-panel rounded-xl p-5">
-      <div className="mb-3 flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink">
-        <List className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+    <nav aria-label="Table of contents" className="rounded-xl border border-border bg-surface p-5">
+      <div className="mb-3 flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink">
+        <List className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
         On This Page
       </div>
-      <ul className="space-y-1.5 text-xs">
+      <ul className="max-h-[55vh] space-y-1 overflow-y-auto pr-1 text-[12.5px]">
         {items.map((item) => {
           const isActive = activeId === item.id;
           return (
@@ -46,11 +44,12 @@ export function TableOfContents({ items = [] }) {
             >
               <a
                 href={`#${item.id}`}
+                aria-current={isActive ? 'location' : undefined}
                 className={cn(
-                  'block border-l-2 py-0.5 pl-2.5 leading-snug transition-colors',
+                  'block border-l-2 py-1 pl-3 leading-snug transition-colors',
                   isActive
-                    ? 'border-accent font-medium text-accent'
-                    : 'border-transparent text-ink-muted hover:border-border-strong hover:text-ink'
+                    ? 'border-accent font-semibold text-accent'
+                    : 'border-border text-ink-muted hover:border-border-strong hover:text-ink'
                 )}
               >
                 {item.text}

@@ -3,43 +3,49 @@ import { cn } from '@/lib/utils';
 
 /**
  * CLS-safe advertisement container. Renders only when the placement is active
- * in PostgreSQL, reserving minHeightPx to protect Core Web Vitals.
+ * in PostgreSQL AND has real AdSense IDs or a sanitized custom snippet.
+ * Returns null cleanly when unconfigured so public readers never see admin notices.
  */
 export function AdSlotRenderer({ placement, className }) {
   if (!placement || !placement.isActive) return null;
 
-  const minHeight = placement.minHeightPx || 90;
+  const hasAdsense =
+    placement.adProvider === 'ADSENSE' &&
+    Boolean(placement.adClientId) &&
+    Boolean(placement.adSlotId);
   const safeSnippet = placement.customSnippet ? sanitizeArticleHtml(placement.customSnippet) : '';
+
+  if (!hasAdsense && !safeSnippet) return null;
+
+  const minHeight = placement.minHeightPx || 90;
 
   return (
     <aside
       aria-label={`Advertisement: ${placement.name}`}
       style={{ minHeight: `${minHeight}px` }}
       className={cn(
-        'flex w-full flex-col items-center justify-center rounded-lg border border-border bg-subtle/40 px-4 py-3 text-center',
+        'flex w-full flex-col items-center justify-center rounded-lg border border-border bg-surface px-4 py-3 text-center',
         className
       )}
     >
-      <span className="mb-1.5 font-mono text-[10px] uppercase tracking-widest text-ink-faint">
+      <span className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-faint">
         Sponsored
       </span>
 
-      {placement.adProvider === 'ADSENSE' && placement.adClientId && placement.adSlotId ? (
+      {hasAdsense ? (
         <ins
           className="adsbygoogle block w-full"
-          style={{ display: 'block', minHeight: `${minHeight}px` }}
+          style={{ display: 'block', minHeight: `${Math.max(50, minHeight - 28)}px` }}
           data-ad-client={placement.adClientId}
           data-ad-slot={placement.adSlotId}
           data-ad-format="auto"
           data-full-width-responsive="true"
         />
-      ) : safeSnippet ? (
+      ) : (
         <div
           className="w-full overflow-hidden text-xs text-ink-muted"
           dangerouslySetInnerHTML={{ __html: safeSnippet }}
         />
-      ) : (
-        <p className="text-xs text-ink-faint">Ad placement active — configure slot credentials in Admin.</p>
       )}
     </aside>
   );

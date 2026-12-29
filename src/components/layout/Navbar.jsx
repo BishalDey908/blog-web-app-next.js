@@ -3,25 +3,73 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Bookmark, ChevronDown, Menu, Search, X } from 'lucide-react';
+import { ArrowRight, Bookmark, ChevronDown, Menu, Search, Terminal, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { cn } from '@/lib/utils';
 
+export function BrandMark({ light = false }) {
+  return (
+    <svg
+      width="26"
+      height="26"
+      viewBox="0 0 28 28"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <rect
+        x="1"
+        y="1"
+        width="26"
+        height="26"
+        rx="7"
+        fill={light ? '#0F172A' : '#0A1120'}
+        stroke={light ? 'rgba(56,189,248,0.45)' : 'rgba(37,99,235,0.45)'}
+        strokeWidth="1.2"
+      />
+      <path
+        d="M8 19.5L14 8.5L20 19.5"
+        stroke="url(#rc-grad)"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="14" cy="17.2" r="2.1" fill="#22D3EE" />
+      <defs>
+        <linearGradient id="rc-grad" x1="8" y1="19.5" x2="20" y2="8.5" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#3B82F6" />
+          <stop offset="1" stopColor="#22D3EE" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
 export function Navbar({ siteName = 'Rootcause', categories = [] }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [categoriesOpen, setCategoriesOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [topicsOpen, setTopicsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
+  const searchBtnRef = useRef(null);
+  const searchInputRef = useRef(null);
   const pathname = usePathname();
   const router = useRouter();
 
   useEffect(() => {
     setMobileOpen(false);
     setSearchOpen(false);
-    setCategoriesOpen(false);
+    setTopicsOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -30,187 +78,231 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
         setSearchOpen((prev) => !prev);
       }
       if (e.key === 'Escape') {
-        setSearchOpen(false);
+        if (searchOpen) {
+          setSearchOpen(false);
+          searchBtnRef.current?.focus();
+        }
         setMobileOpen(false);
-        setCategoriesOpen(false);
+        setTopicsOpen(false);
       }
     };
     const onClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setCategoriesOpen(false);
+        setTopicsOpen(false);
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('mousedown', onClickOutside);
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onClickOutside);
     return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('mousedown', onClickOutside);
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onClickOutside);
     };
-  }, []);
+  }, [searchOpen]);
 
-  const handleSearchSubmit = (e) => {
+  useEffect(() => {
+    if (searchOpen) {
+      requestAnimationFrame(() => searchInputRef.current?.focus());
+    }
+  }, [searchOpen]);
+
+  const handleSearch = (e) => {
     e.preventDefault();
     const q = searchQuery.trim();
     if (!q) return;
     setSearchOpen(false);
+    setMobileOpen(false);
     router.push(`/search?q=${encodeURIComponent(q)}`);
   };
 
+  // Resolve real category slugs dynamically so nav links never 404
+  const researchCat = categories.find((c) => c.slug.includes('research'));
+  const tutorialsCat = categories.find((c) => c.slug.includes('tutorial'));
+  const researchHref = researchCat ? `/category/${researchCat.slug}` : '/blog?difficulty=RESEARCH';
+  const tutorialsHref = tutorialsCat ? `/category/${tutorialsCat.slug}` : '/blog?difficulty=BEGINNER';
+  const subscribeHref = pathname === '/' ? '#newsletter' : '/#newsletter';
+
+  const linkCls = (active) =>
+    cn(
+      'relative inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors',
+      active ? 'text-accent' : 'text-ink-muted hover:text-ink'
+    );
+
   return (
-    <header className="glass-nav sticky top-0 z-40">
-      <div className="mx-auto flex h-16 max-w-publication items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        {/* Left Brand */}
-        <Link href="/" className="text-base font-bold tracking-tight text-ink hover:opacity-85">
-          {siteName}
+    <header
+      className={cn(
+        'glass-nav sticky top-0 z-40 w-full transition-shadow duration-200',
+        scrolled && 'shadow-[0_6px_28px_-18px_rgba(11,18,32,0.28)] dark:shadow-[0_8px_32px_-16px_rgba(0,0,0,0.8)]'
+      )}
+    >
+      <div className="mx-auto flex h-16 max-w-publication items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        {/* Brand Identity */}
+        <Link href="/" className="group flex shrink-0 items-center gap-2.5 text-ink">
+          <BrandMark />
+          <div className="flex flex-col leading-none">
+            <span className="font-display text-[17px] font-bold tracking-[-0.03em] text-ink">
+              {siteName}
+            </span>
+            <span className="hidden font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-ink-faint sm:block">
+              Sec &amp; Net Research
+            </span>
+          </div>
         </Link>
 
-        {/* Centered Editorial Nav */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
-          <Link
-            href="/"
-            className={cn(
-              'text-sm font-medium transition-colors',
-              pathname === '/' ? 'text-ink' : 'text-ink-muted hover:text-ink'
-            )}
-          >
+        {/* Desktop Navigation */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          <Link href="/" className={linkCls(pathname === '/')}>
             Home
           </Link>
-          <Link
-            href="/blog"
-            className={cn(
-              'text-sm font-medium transition-colors',
-              pathname === '/blog' ? 'text-ink' : 'text-ink-muted hover:text-ink'
-            )}
-          >
+          <Link href="/blog" className={linkCls(pathname === '/blog')}>
             Articles
           </Link>
 
-          <div className="relative" ref={dropdownRef}>
+          <div ref={dropdownRef} className="relative">
             <button
               type="button"
-              onClick={() => setCategoriesOpen((v) => !v)}
-              aria-expanded={categoriesOpen}
-              className={cn(
-                'inline-flex items-center gap-1 text-sm font-medium transition-colors',
-                categoriesOpen || pathname?.startsWith('/category/')
-                  ? 'text-ink'
-                  : 'text-ink-muted hover:text-ink'
-              )}
+              onClick={() => setTopicsOpen((prev) => !prev)}
+              aria-expanded={topicsOpen}
+              aria-haspopup="menu"
+              aria-controls="nav-topics-menu"
+              className={linkCls(topicsOpen || pathname?.startsWith('/category/'))}
             >
-              Categories
+              Topics
               <ChevronDown
-                className={cn('h-3.5 w-3.5 transition-transform', categoriesOpen && 'rotate-180')}
+                className={cn('h-3.5 w-3.5 transition-transform duration-150', topicsOpen && 'rotate-180')}
                 aria-hidden="true"
               />
             </button>
 
             <AnimatePresence>
-              {categoriesOpen && (
+              {topicsOpen && (
                 <motion.div
+                  id="nav-topics-menu"
+                  role="menu"
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.14 }}
-                  className="absolute left-1/2 top-full mt-4 w-[440px] -translate-x-1/2 rounded-xl border border-border bg-surface p-4 shadow-lg"
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.16 }}
+                  className="absolute left-1/2 top-full mt-2.5 w-[560px] -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-surface p-4 shadow-2xl shadow-slate-950/15 dark:shadow-black/60"
                 >
-                  <div className="mb-2.5 flex items-center justify-between border-b border-border pb-2">
-                    <span className="text-xs font-semibold text-ink">Security Topics</span>
-                    <Link href="/blog" className="text-xs font-medium text-accent hover:underline">
-                      View all &rarr;
+                  <div className="mb-3 flex items-center justify-between border-b border-border pb-2.5">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-faint">
+                      Browse Research Tracks
+                    </span>
+                    <Link
+                      href="/blog"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
+                    >
+                      All Articles <ArrowRight className="h-3 w-3" />
                     </Link>
                   </div>
-                  <div className="grid grid-cols-2 gap-1">
-                    {categories.map((cat) => (
-                      <Link
-                        key={cat.id}
-                        href={`/category/${cat.slug}`}
-                        className="flex items-center justify-between rounded-md px-2.5 py-1.5 text-xs text-ink-muted transition-colors hover:bg-subtle hover:text-ink"
-                      >
-                        <span className="truncate">{cat.name}</span>
-                        <span className="text-[11px] text-ink-faint">{cat._count?.posts ?? 0}</span>
-                      </Link>
-                    ))}
+
+                  {categories.length === 0 ? (
+                    <p className="py-4 text-center text-xs text-ink-faint">
+                      Topics will appear once categories are published.
+                    </p>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {categories.slice(0, 12).map((cat) => (
+                        <Link
+                          key={cat.id}
+                          role="menuitem"
+                          href={`/category/${cat.slug}`}
+                          className="group/item flex items-center justify-between rounded-lg px-3 py-2 transition-colors hover:bg-subtle"
+                        >
+                          <div className="min-w-0">
+                            <span className="block truncate text-[13px] font-medium text-ink group-hover/item:text-accent">
+                              {cat.name}
+                            </span>
+                          </div>
+                          <span className="ml-2 shrink-0 rounded bg-subtle px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-ink-faint group-hover/item:bg-surface">
+                            {cat._count?.posts ?? 0}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="mt-3 flex items-center justify-between rounded-lg border border-border bg-subtle/60 px-3 py-2">
+                    <span className="inline-flex items-center gap-2 text-xs text-ink-muted">
+                      <Terminal className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
+                      Looking for hands-on labs &amp; deep dives?
+                    </span>
+                    <Link
+                      href="/blog?difficulty=ADVANCED"
+                      className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent hover:underline"
+                    >
+                      Advanced →
+                    </Link>
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          <Link
-            href="/category/security-research"
-            className={cn(
-              'text-sm font-medium transition-colors',
-              pathname === '/category/security-research' ? 'text-ink' : 'text-ink-muted hover:text-ink'
-            )}
-          >
+          <Link href={researchHref} className={linkCls(false)}>
             Research
           </Link>
-          <Link
-            href="/category/tutorials-and-guides"
-            className={cn(
-              'text-sm font-medium transition-colors',
-              pathname === '/category/tutorials-and-guides' ? 'text-ink' : 'text-ink-muted hover:text-ink'
-            )}
-          >
+          <Link href={tutorialsHref} className={linkCls(false)}>
             Tutorials
           </Link>
-          <Link
-            href="/about"
-            className={cn(
-              'text-sm font-medium transition-colors',
-              pathname === '/about' ? 'text-ink' : 'text-ink-muted hover:text-ink'
-            )}
-          >
+          <Link href="/about" className={linkCls(pathname === '/about')}>
             About
           </Link>
         </nav>
 
-        {/* Right Utility + Subscribe CTA */}
-        <div className="flex items-center gap-2">
+        {/* Right Controls */}
+        <div className="flex shrink-0 items-center gap-2">
           <button
+            ref={searchBtnRef}
             type="button"
-            onClick={() => setSearchOpen((v) => !v)}
-            aria-label="Search articles"
-            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border bg-subtle/60 px-2.5 text-xs text-ink-muted transition-colors hover:border-border-strong hover:text-ink"
+            onClick={() => setSearchOpen((prev) => !prev)}
+            aria-label="Toggle search bar"
+            aria-expanded={searchOpen}
+            aria-controls="nav-search-panel"
+            className="inline-flex h-9 items-center gap-2 rounded-md border border-border bg-subtle/60 px-3 text-xs text-ink-muted transition-colors hover:border-border-strong hover:text-ink"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="hidden xl:inline">Search</span>
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="hidden rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[10px] text-ink-faint xl:inline">
+              ⌘K
+            </kbd>
           </button>
 
           <Link
             href="/bookmarks"
             aria-label="Saved articles"
             title="Saved articles"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-subtle/60 text-ink-muted transition-colors hover:border-border-strong hover:text-ink"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface text-ink-muted transition-colors hover:border-border-strong hover:text-ink"
           >
-            <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+            <Bookmark className="h-4 w-4" aria-hidden="true" />
           </Link>
 
-          <ThemeToggle className="h-9 w-9 border-border bg-subtle/60" />
+          <ThemeToggle />
 
           <Link
-            href="/#subscribe"
-            className="hidden h-9 items-center rounded-md bg-accent px-5 text-xs font-semibold text-white transition-colors hover:bg-accent-hover dark:text-slate-950 sm:inline-flex"
+            href={subscribeHref}
+            className="hidden h-9 items-center justify-center rounded-md bg-blue-600 px-4 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 sm:inline-flex"
           >
             Subscribe
           </Link>
 
           <button
             type="button"
-            onClick={() => setMobileOpen((v) => !v)}
+            onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-subtle/60 text-ink-muted lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-surface text-ink-muted lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Expandable Search Bar */}
+      {/* Expandable Command-Style Search Bar */}
       <AnimatePresence>
         {searchOpen && (
           <motion.div
+            id="nav-search-panel"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -218,21 +310,25 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
             className="overflow-hidden border-t border-border bg-surface"
           >
             <form
-              onSubmit={handleSearchSubmit}
-              className="mx-auto flex max-w-publication items-center gap-3 px-4 py-3 sm:px-6 lg:px-10"
+              onSubmit={handleSearch}
+              className="mx-auto flex max-w-3xl items-center gap-2.5 px-4 py-3 sm:px-6"
             >
-              <Search className="h-4 w-4 shrink-0 text-ink-faint" />
+              <label htmlFor="global-nav-search" className="sr-only">
+                Search cybersecurity articles, tutorials, and topics
+              </label>
+              <Search className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
               <input
+                ref={searchInputRef}
+                id="global-nav-search"
                 type="search"
-                autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search articles, CVE write-ups, tools, or topics..."
-                className="w-full bg-transparent text-sm text-ink placeholder:text-ink-faint focus:outline-none"
+                placeholder="Search CVEs, eBPF, OAuth2, Linux, networking..."
+                className="h-10 flex-1 rounded-md border border-border bg-canvas px-3 text-sm text-ink placeholder:text-ink-faint focus:border-accent focus:outline-none"
               />
               <button
                 type="submit"
-                className="rounded-md bg-accent px-4 py-1.5 text-xs font-semibold text-white dark:text-slate-950"
+                className="h-10 rounded-md bg-blue-600 px-4 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
               >
                 Search
               </button>
@@ -244,52 +340,48 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
       {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <motion.nav
+            aria-label="Mobile navigation"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.18 }}
             className="overflow-hidden border-t border-border bg-surface lg:hidden"
           >
-            <div className="space-y-4 px-4 py-5">
-              <div className="flex flex-col gap-1">
-                <Link href="/" className="rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-subtle">
-                  Home
-                </Link>
-                <Link href="/blog" className="rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-subtle">
-                  Articles
-                </Link>
-                <Link
-                  href="/category/security-research"
-                  className="rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-subtle"
-                >
-                  Research
-                </Link>
-                <Link
-                  href="/category/tutorials-and-guides"
-                  className="rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-subtle"
-                >
-                  Tutorials
-                </Link>
-                <Link href="/about" className="rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-subtle">
-                  About
-                </Link>
-                <Link
-                  href="/#subscribe"
-                  className="mt-2 inline-flex h-9 items-center justify-center rounded-md bg-accent px-4 text-xs font-semibold text-white dark:text-slate-950"
-                >
-                  Subscribe
-                </Link>
-              </div>
+            <div className="space-y-1 px-4 py-4">
+              <Link href="/" className="block rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-subtle">
+                Home
+              </Link>
+              <Link href="/blog" className="block rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-subtle">
+                Articles
+              </Link>
+              <Link href={researchHref} className="block rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-subtle">
+                Research
+              </Link>
+              <Link href={tutorialsHref} className="block rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-subtle">
+                Tutorials
+              </Link>
+              <Link href="/about" className="block rounded-md px-3 py-2 text-sm font-medium text-ink hover:bg-subtle">
+                About
+              </Link>
+              <Link
+                href={subscribeHref}
+                className="mt-2 block rounded-md bg-blue-600 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-blue-700"
+              >
+                Subscribe to Dispatch
+              </Link>
+
               {categories.length > 0 && (
-                <div className="border-t border-border pt-4">
-                  <p className="mb-2 px-3 text-xs font-semibold text-ink-faint">Categories</p>
-                  <div className="grid grid-cols-2 gap-1">
-                    {categories.slice(0, 10).map((cat) => (
+                <div className="border-t border-border pt-3">
+                  <p className="mb-2 px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-faint">
+                    Topics
+                  </p>
+                  <div className="grid grid-cols-2 gap-1 px-2">
+                    {categories.slice(0, 8).map((cat) => (
                       <Link
                         key={cat.id}
                         href={`/category/${cat.slug}`}
-                        className="truncate rounded px-3 py-1.5 text-xs text-ink-muted hover:bg-subtle hover:text-ink"
+                        className="truncate rounded-md px-2.5 py-1.5 text-xs text-ink-muted hover:bg-subtle hover:text-ink"
                       >
                         {cat.name}
                       </Link>
@@ -298,7 +390,7 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
                 </div>
               )}
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>
