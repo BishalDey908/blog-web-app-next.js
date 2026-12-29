@@ -1,9 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, Mail } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 
 export function NewsletterForm({ compact = false, variant = 'default', className }) {
@@ -42,7 +41,7 @@ export function NewsletterForm({ compact = false, variant = 'default', className
   if (isBand) {
     return (
       <div className={cn('w-full', className)}>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-2.5 sm:flex-row">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <label htmlFor="newsletter-email-band" className="sr-only">
             Email address
           </label>
@@ -52,16 +51,16 @@ export function NewsletterForm({ compact = false, variant = 'default', className
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="engineer@company.com"
-            className="h-11 flex-1 rounded-md border border-white/20 bg-white/10 px-4 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+            placeholder="Your email address"
+            className="h-11 flex-1 border-b-2 border-ink bg-transparent px-0 text-sm text-ink placeholder:text-ink-faint focus:border-accent focus:outline-none"
           />
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-blue-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-blue-500 disabled:opacity-60"
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-[2px] bg-ink px-6 text-xs font-bold uppercase tracking-[0.08em] text-canvas transition-colors hover:bg-accent hover:text-white disabled:opacity-60"
           >
-            {loading ? 'Subscribing...' : 'Subscribe Free'}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {loading ? 'Sending...' : 'Subscribe'}
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </form>
         {status && (
@@ -69,7 +68,7 @@ export function NewsletterForm({ compact = false, variant = 'default', className
             role="status"
             className={cn(
               'mt-3 flex items-center gap-1.5 text-xs',
-              status.type === 'success' ? 'text-emerald-300' : 'text-rose-300'
+              status.type === 'success' ? 'text-status-success' : 'text-status-danger'
             )}
           >
             {status.type === 'success' && <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />}
@@ -81,23 +80,16 @@ export function NewsletterForm({ compact = false, variant = 'default', className
   }
 
   return (
-    <div className={cn('glass-panel rounded-xl p-6', compact && 'p-5', className)}>
-      <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-accent/20 bg-accent-soft text-accent">
-          <Mail className="h-4 w-4" aria-hidden="true" />
-        </span>
-        <div>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-signal">
-            Newsletter
-          </span>
-          <h3 className="font-display text-sm font-bold text-ink">Weekly Security Notes</h3>
-          <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-            New write-ups, networking guides, and tutorials sent once a week.
-          </p>
-        </div>
-      </div>
+    <div className={cn('border-t-2 border-ink bg-subtle/60 p-5', compact && 'p-5', className)}>
+      <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-accent-ink">
+        Newsletter
+      </p>
+      <h3 className="font-display mt-1 text-base font-bold text-ink">Weekly Notes</h3>
+      <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+        New security write-ups and networking guides delivered once a week.
+      </p>
 
-      <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-2">
+      <form onSubmit={handleSubmit} className="mt-4 space-y-2.5">
         <label htmlFor={`newsletter-email-${compact ? 'c' : 'f'}`} className="sr-only">
           Email address
         </label>
@@ -107,12 +99,16 @@ export function NewsletterForm({ compact = false, variant = 'default', className
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="researcher@domain.com"
-          className="h-9 w-full rounded-md border border-border bg-canvas px-3 text-sm text-ink placeholder:text-ink-faint focus:border-accent focus:outline-none"
+          placeholder="you@domain.com"
+          className="h-9 w-full border-b border-border-strong bg-transparent text-sm text-ink placeholder:text-ink-faint focus:border-accent focus:outline-none"
         />
-        <Button type="submit" disabled={loading} size="md" className="w-full">
-          {loading ? 'Subscribing...' : 'Subscribe'}
-        </Button>
+        <button
+          type="submit"
+          disabled={loading}
+          className="h-9 w-full rounded-[2px] bg-ink text-xs font-bold uppercase tracking-[0.08em] text-canvas transition-colors hover:bg-accent hover:text-white disabled:opacity-60"
+        >
+          {loading ? 'Sending...' : 'Subscribe'}
+        </button>
       </form>
 
       {status && (

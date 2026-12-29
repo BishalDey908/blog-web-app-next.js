@@ -36,129 +36,116 @@ export default async function SearchPage({ searchParams }) {
   };
 
   return (
-    <div>
-      <header className="band-dark relative overflow-hidden border-b border-white/10">
-        <div aria-hidden="true" className="network-grid pointer-events-none absolute inset-0 opacity-65" />
-        <div aria-hidden="true" className="mesh-hero pointer-events-none absolute inset-0 opacity-70" />
+    <div className="mx-auto max-w-publication px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+      <Breadcrumbs items={[{ label: 'Search' }]} />
 
-        <div className="relative mx-auto max-w-publication px-4 py-12 sm:px-6 lg:px-8">
-          <div className="[&_a]:text-slate-300 [&_a:hover]:text-cyan-300 [&_span]:text-slate-400">
-            <Breadcrumbs items={[{ label: 'Search' }]} />
+      <header className="section-rule mb-10 border-b border-border pb-8 pt-4">
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent-ink">Search</p>
+        <h1 className="font-display mt-2 text-3xl font-bold tracking-[-0.035em] text-ink sm:text-5xl">
+          Find an article
+        </h1>
+
+        <form method="GET" action="/search" className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="relative lg:col-span-2">
+            <label htmlFor="search-page-q" className="sr-only">
+              Search titles, techniques, CVE IDs, or tags
+            </label>
+            <Search className="pointer-events-none absolute left-0 top-3 h-4 w-4 text-ink-faint" aria-hidden="true" />
+            <input
+              id="search-page-q"
+              type="search"
+              name="q"
+              defaultValue={q}
+              placeholder="Titles, techniques, CVE IDs, tags..."
+              className="h-10 w-full border-b-2 border-border-strong bg-transparent pl-7 text-sm text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none"
+            />
           </div>
-
-          <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-cyan-300">
-            Index Query
-          </span>
-          <h1 className="font-display mt-2 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
-            Search Publication
-          </h1>
-
-          <form method="GET" action="/search" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="relative lg:col-span-2">
-              <label htmlFor="search-page-q" className="sr-only">
-                Search titles, techniques, CVE IDs, or tags
-              </label>
-              <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" aria-hidden="true" />
-              <input
-                id="search-page-q"
-                type="search"
-                name="q"
-                defaultValue={q}
-                placeholder="Search titles, techniques, CVE IDs, tags..."
-                className="h-10 w-full rounded-md border border-white/15 bg-white/10 pl-9 pr-3 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
-              />
-            </div>
+          <select
+            name="category"
+            defaultValue={categorySlug}
+            aria-label="Filter by category"
+            className="h-10 border-b-2 border-border-strong bg-transparent text-sm text-ink focus:border-ink focus:outline-none"
+          >
+            <option value="">All Topics</option>
+            {categories.map((c) => (
+              <option key={c.id} value={c.slug}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+          <div className="flex gap-3">
             <select
-              name="category"
-              defaultValue={categorySlug}
-              aria-label="Filter by category"
-              className="h-10 rounded-md border border-white/15 bg-[#0f172a] px-3 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
+              name="difficulty"
+              defaultValue={difficulty}
+              aria-label="Filter by difficulty"
+              className="h-10 flex-1 border-b-2 border-border-strong bg-transparent text-sm text-ink focus:border-ink focus:outline-none"
             >
-              <option value="">All Categories</option>
-              {categories.map((c) => (
-                <option key={c.id} value={c.slug}>
-                  {c.name}
-                </option>
-              ))}
+              <option value="">Any Level</option>
+              <option value="BEGINNER">Foundations</option>
+              <option value="INTERMEDIATE">Intermediate</option>
+              <option value="ADVANCED">Advanced</option>
+              <option value="RESEARCH">Research</option>
             </select>
-            <div className="flex gap-2">
-              <select
-                name="difficulty"
-                defaultValue={difficulty}
-                aria-label="Filter by difficulty"
-                className="h-10 flex-1 rounded-md border border-white/15 bg-[#0f172a] px-3 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none"
-              >
-                <option value="">Any Depth</option>
-                <option value="BEGINNER">Foundations</option>
-                <option value="INTERMEDIATE">Intermediate</option>
-                <option value="ADVANCED">Advanced</option>
-                <option value="RESEARCH">Research</option>
-              </select>
-              <button
-                type="submit"
-                className="h-10 rounded-md bg-blue-600 px-5 text-xs font-semibold text-white transition-colors hover:bg-blue-500"
-              >
-                Search
-              </button>
-            </div>
-          </form>
-        </div>
+            <button
+              type="submit"
+              className="h-10 rounded-[2px] bg-ink px-5 text-xs font-bold uppercase tracking-[0.08em] text-canvas transition-colors hover:bg-accent hover:text-white"
+            >
+              Go
+            </button>
+          </div>
+        </form>
       </header>
 
-      <div className="mx-auto max-w-publication px-4 py-12 sm:px-6 lg:px-8">
-        {q || categorySlug || difficulty ? (
-          <>
-            <p className="mb-6 font-sans text-xs text-ink-faint">
-              Found {results.total} {results.total === 1 ? 'result' : 'results'}
-              {q ? ` for "${q}"` : ''}
-            </p>
-            {results.posts.length > 0 ? (
-              <>
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {results.posts.map((post, idx) => (
-                    <ArticleCard key={post.id} post={post} fallbackIndex={idx} />
-                  ))}
-                </div>
-                {results.totalPages > 1 && (
-                  <nav aria-label="Pagination" className="mt-12 flex items-center justify-between border-t border-border pt-6">
-                    <span className="font-sans text-xs text-ink-faint">
-                      Page {results.page} of {results.totalPages}
-                    </span>
-                    <div className="flex gap-2">
-                      {results.page > 1 && (
-                        <Link
-                          href={buildPageHref(results.page - 1)}
-                          rel="prev"
-                          className="rounded-md border border-border bg-surface px-3.5 py-2 text-xs font-medium text-ink hover:border-accent hover:text-accent"
-                        >
-                          Previous
-                        </Link>
-                      )}
-                      {results.page < results.totalPages && (
-                        <Link
-                          href={buildPageHref(results.page + 1)}
-                          rel="next"
-                          className="rounded-md border border-border bg-surface px-3.5 py-2 text-xs font-medium text-ink hover:border-accent hover:text-accent"
-                        >
-                          Next
-                        </Link>
-                      )}
-                    </div>
-                  </nav>
-                )}
-              </>
-            ) : (
-              <div className="rounded-xl border border-border bg-surface p-12 text-center text-sm text-ink-muted">
-                No articles matched your query. Try broader keywords.
-              </div>
-            )}
-          </>
-        ) : (
-          <p className="text-sm text-ink-muted">
-            Enter a search term or pick a filter above to explore articles.
+      {q || categorySlug || difficulty ? (
+        <>
+          <p className="mb-8 text-xs text-ink-faint">
+            {results.total} {results.total === 1 ? 'result' : 'results'}
+            {q ? ` for "${q}"` : ''}
           </p>
-        )}
-      </div>
+          {results.posts.length > 0 ? (
+            <>
+              <div className="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                {results.posts.map((post, idx) => (
+                  <ArticleCard key={post.id} post={post} fallbackIndex={idx} />
+                ))}
+              </div>
+              {results.totalPages > 1 && (
+                <nav aria-label="Pagination" className="mt-12 flex items-center justify-between border-t border-border pt-6">
+                  <span className="text-xs text-ink-faint">
+                    Page {results.page} of {results.totalPages}
+                  </span>
+                  <div className="flex gap-4">
+                    {results.page > 1 && (
+                      <Link
+                        href={buildPageHref(results.page - 1)}
+                        rel="prev"
+                        className="border-b-2 border-ink pb-0.5 text-xs font-bold uppercase tracking-wider text-ink hover:border-accent hover:text-accent"
+                      >
+                        ← Previous
+                      </Link>
+                    )}
+                    {results.page < results.totalPages && (
+                      <Link
+                        href={buildPageHref(results.page + 1)}
+                        rel="next"
+                        className="border-b-2 border-ink pb-0.5 text-xs font-bold uppercase tracking-wider text-ink hover:border-accent hover:text-accent"
+                      >
+                        Next →
+                      </Link>
+                    )}
+                  </div>
+                </nav>
+              )}
+            </>
+          ) : (
+            <p className="py-12 text-center text-sm text-ink-muted">
+              No articles matched your query. Try broader keywords.
+            </p>
+          )}
+        </>
+      ) : (
+        <p className="text-sm text-ink-muted">Enter a search term or pick a filter above.</p>
+      )}
     </div>
   );
 }

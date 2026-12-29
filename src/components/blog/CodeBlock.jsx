@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import hljs from 'highlight.js/lib/common';
 import 'highlight.js/styles/github-dark.css';
-import { Check, Copy, Terminal } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 
 export function CodeBlock({ code = '', language = '' }) {
   const [copied, setCopied] = useState(false);
@@ -46,34 +46,26 @@ export function CodeBlock({ code = '', language = '' }) {
   };
 
   return (
-    <div className="not-prose my-6 overflow-hidden rounded-xl border border-slate-800/90 bg-[#0A1120] text-slate-200 shadow-lg shadow-slate-950/15">
-      <div className="flex items-center justify-between border-b border-slate-800 bg-[#0F172A] px-4 py-2.5">
-        <div className="flex items-center gap-3">
-          <div aria-hidden="true" className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
-            <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
-            <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
-          </div>
-          <span className="inline-flex items-center gap-1.5 rounded border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
-            <Terminal className="h-3 w-3" aria-hidden="true" />
-            {isShell ? 'terminal' : detectedLang}
-          </span>
-        </div>
+    <div className="not-prose my-7 overflow-hidden rounded-[3px] bg-[#0E0E10] text-stone-200">
+      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
+        <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-stone-400">
+          {isShell ? 'shell' : detectedLang}
+        </span>
 
         <button
           type="button"
           onClick={handleCopy}
           aria-label="Copy code snippet"
-          className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800/80 px-2.5 py-1 font-mono text-[10.5px] font-medium text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-white"
+          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-stone-300 transition-colors hover:text-[#ff8c75]"
         >
           {copied ? (
             <>
-              <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
               Copied
             </>
           ) : (
             <>
-              <Copy className="h-3 w-3" aria-hidden="true" />
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               Copy
             </>
           )}

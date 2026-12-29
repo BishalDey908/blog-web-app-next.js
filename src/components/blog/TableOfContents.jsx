@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { List } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function TableOfContents({ items = [] }) {
@@ -29,12 +28,11 @@ export function TableOfContents({ items = [] }) {
   if (!items.length) return null;
 
   return (
-    <nav aria-label="Table of contents" className="rounded-xl border border-border bg-surface p-5">
-      <div className="mb-3 flex items-center gap-2 font-sans text-[10.5px] font-semibold uppercase tracking-[0.06em] text-ink">
-        <List className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
+    <nav aria-label="Table of contents" className="border-t-2 border-ink pt-3.5">
+      <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.1em] text-ink">
         On This Page
       </div>
-      <ul className="max-h-[55vh] space-y-1 overflow-y-auto pr-1 text-[12.5px]">
+      <ul className="max-h-[55vh] space-y-1.5 overflow-y-auto pr-1 text-[13px]">
         {items.map((item) => {
           const isActive = activeId === item.id;
           return (
@@ -46,10 +44,10 @@ export function TableOfContents({ items = [] }) {
                 href={`#${item.id}`}
                 aria-current={isActive ? 'location' : undefined}
                 className={cn(
-                  'block border-l-2 py-1 pl-3 leading-snug transition-colors',
+                  'block border-l-2 py-0.5 pl-3 leading-snug transition-colors',
                   isActive
                     ? 'border-accent font-semibold text-accent'
-                    : 'border-border text-ink-muted hover:border-border-strong hover:text-ink'
+                    : 'border-border text-ink-muted hover:border-ink hover:text-ink'
                 )}
               >
                 {item.text}
