@@ -33,7 +33,7 @@ jobs:
 
       - name: Validate Prisma schema
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/zerotrace
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/rootcause
         run: npx prisma validate
 
       - name: Run ESLint

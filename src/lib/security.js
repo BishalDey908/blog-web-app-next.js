@@ -78,7 +78,7 @@ export function stripAllHtml(input) {
 }
 
 export function hashIp(ip) {
-  const salt = process.env.ANALYTICS_IP_SALT || process.env.SESSION_SECRET || 'zerotrace-default-salt';
+  const salt = process.env.ANALYTICS_IP_SALT || process.env.SESSION_SECRET || 'rootcause-default-salt';
   return crypto.createHash('sha256').update(`${salt}:${ip || 'unknown'}`).digest('hex').slice(0, 32);
 }
 

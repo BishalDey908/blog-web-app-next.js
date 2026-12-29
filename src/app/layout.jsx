@@ -11,8 +11,8 @@ import { getSiteUrl } from '@/lib/utils';
 export const metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${process.env.NEXT_PUBLIC_SITE_NAME || 'ZeroTrace'} — Cybersecurity Research & Ethical Hacking`,
-    template: `%s | ${process.env.NEXT_PUBLIC_SITE_NAME || 'ZeroTrace'}`,
+    default: `${process.env.NEXT_PUBLIC_SITE_NAME || 'Rootcause'} — Cybersecurity Research & Ethical Hacking`,
+    template: `%s | ${process.env.NEXT_PUBLIC_SITE_NAME || 'Rootcause'}`,
   },
   description:
     'Independent cybersecurity publication featuring vulnerability research, penetration testing methodologies, ethical hacking write-ups, and defensive engineering.',

@@ -43,7 +43,7 @@ const NAV_ITEMS = [
   { href: '/admin/settings', label: 'Site Settings', icon: Settings },
 ];
 
-export function AdminShell({ user, siteName = 'ZeroTrace', children }) {
+export function AdminShell({ user, siteName = 'Rootcause', children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();

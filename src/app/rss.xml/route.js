@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const siteUrl = getSiteUrl();
-  let siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'ZeroTrace';
+  let siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'Rootcause';
   let siteDesc = 'Independent cybersecurity research, ethical hacking, and vulnerability write-ups.';
   let posts = [];
 

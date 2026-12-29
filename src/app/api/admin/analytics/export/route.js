@@ -36,7 +36,7 @@ export async function GET(request) {
   return new Response(header + rows, {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
-      'Content-Disposition': `attachment; filename="zerotrace-analytics-${days}d.csv"`,
+      'Content-Disposition': `attachment; filename="rootcause-analytics-${days}d.csv"`,
     },
   });
 }

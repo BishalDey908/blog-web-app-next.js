@@ -1,4 +1,4 @@
-# Deployment Guide — ZeroTrace Cybersecurity Publication
+# Deployment Guide — Rootcause Cybersecurity Publication
 
 ## 1. Prerequisites
 - **Node.js**: v20 LTS or v22 LTS (`node -v`)

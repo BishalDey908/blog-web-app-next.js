@@ -63,7 +63,7 @@ test('hasAmplifyDatabaseConfig rejects partial config or invalid ports', () => {
 });
 
 test('isDatabaseConfigured accepts DATABASE_URL fallback without Amplify vars', () => {
-  withEnv({ DATABASE_URL: 'postgresql://user:pass@localhost:5432/zerotrace' }, () => {
+  withEnv({ DATABASE_URL: 'postgresql://user:pass@localhost:5432/rootcause' }, () => {
     assert.equal(hasAmplifyDatabaseConfig(), false);
     assert.equal(isDatabaseConfigured(), true);
   });

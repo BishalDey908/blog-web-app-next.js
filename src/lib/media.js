@@ -52,7 +52,7 @@ async function uploadBufferToCloudinary(buffer, publicId) {
     secure: true,
   });
 
-  const folder = process.env.CLOUDINARY_FOLDER || 'zerotrace';
+  const folder = process.env.CLOUDINARY_FOLDER || 'rootcause';
 
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(

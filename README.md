@@ -1,4 +1,4 @@
-# ZeroTrace — Ethical Hacking & Cybersecurity Publication Platform
+# Rootcause — Ethical Hacking & Cybersecurity Publication Platform
 
 A production-ready full-stack cybersecurity blog, technical publication, and Content Management System built with **Next.js (App Router, JSX)**, **PostgreSQL + Prisma ORM**, **Tailwind CSS**, **GSAP + Motion**, **Tiptap**, **Sharp + Cloudinary**, and **Nodemailer (SMTP)**.
 

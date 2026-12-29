@@ -51,11 +51,11 @@ const POST_CARD_SELECT = {
 };
 
 const DEFAULT_SITE = {
-  siteName: process.env.NEXT_PUBLIC_SITE_NAME || 'ZeroTrace',
+  siteName: process.env.NEXT_PUBLIC_SITE_NAME || 'Rootcause',
   tagline: 'Independent Cybersecurity Research, Ethical Hacking & Threat Analysis',
   description:
     'Technical security research, vulnerability write-ups, penetration testing methodologies, and defensive engineering.',
-  contactEmail: 'editorial@zerotrace.local',
+  contactEmail: 'editorial@rootcause.local',
   socialLinksJson: {},
   adsenseClientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || null,
   gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || null,

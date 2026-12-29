@@ -203,7 +203,7 @@ const DEFAULT_AD_SLOTS = [
 ];
 
 async function main() {
-  console.log('Seeding ZeroTrace PostgreSQL database...');
+  console.log('Seeding Rootcause PostgreSQL database...');
 
   // 1. Upsert Permissions
   const permissionMap = new Map();
@@ -260,11 +260,11 @@ async function main() {
     update: {},
     create: {
       id: 'default',
-      siteName: process.env.NEXT_PUBLIC_SITE_NAME || 'ZeroTrace',
+      siteName: process.env.NEXT_PUBLIC_SITE_NAME || 'Rootcause',
       tagline: 'Independent Cybersecurity Research, Ethical Hacking & Threat Analysis',
       description:
         'Technical security research, vulnerability write-ups, penetration testing methodologies, and defensive engineering.',
-      contactEmail: 'editorial@zerotrace.local',
+      contactEmail: 'editorial@rootcause.local',
       socialLinksJson: {
         github: 'https://github.com',
         x: 'https://x.com',
@@ -301,7 +301,7 @@ async function main() {
   }
 
   // 6. Seed Default Admin User & Author Profile
-  const adminEmail = (process.env.SEED_ADMIN_EMAIL || 'admin@zerotrace.local').toLowerCase();
+  const adminEmail = (process.env.SEED_ADMIN_EMAIL || 'admin@rootcause.local').toLowerCase();
   const adminPassword = process.env.SEED_ADMIN_PASSWORD || 'ChangeMe!StrongPassword2026';
   const adminName = process.env.SEED_ADMIN_NAME || 'Editorial Lead';
   const passwordHash = await bcrypt.hash(adminPassword, 12);

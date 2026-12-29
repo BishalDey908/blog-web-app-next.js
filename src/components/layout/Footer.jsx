@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Rss } from 'lucide-react';
 
 export function Footer({ settings, categories = [] }) {
-  const siteName = settings?.siteName || 'ZeroTrace';
+  const siteName = settings?.siteName || 'Rootcause';
   const social = settings?.socialLinksJson || {};
 
   return (

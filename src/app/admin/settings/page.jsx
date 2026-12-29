@@ -9,7 +9,7 @@ import { useToast } from '@/components/ui/Toast';
 
 export default function AdminSettingsPage() {
   const [form, setForm] = useState({
-    siteName: 'ZeroTrace',
+    siteName: 'Rootcause',
     tagline: '',
     description: '',
     contactEmail: '',

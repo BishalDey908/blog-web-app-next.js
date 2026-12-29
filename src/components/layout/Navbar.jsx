@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { cn } from '@/lib/utils';
 
-export function Navbar({ siteName = 'ZeroTrace', categories = [] }) {
+export function Navbar({ siteName = 'Rootcause', categories = [] }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');

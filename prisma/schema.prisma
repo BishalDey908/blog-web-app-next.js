@@ -1,5 +1,5 @@
 // ==============================================================================
-// ZeroTrace Cybersecurity Publication — PostgreSQL Schema (Prisma ORM)
+// Rootcause Cybersecurity Publication — PostgreSQL Schema (Prisma ORM)
 // ==============================================================================
 
 generator client {
@@ -568,11 +568,11 @@ model ActivityLog {
 
 model SiteSetting {
   id                      String   @id @default("default")
-  siteName                String   @default("ZeroTrace")
+  siteName                String   @default("Rootcause")
   tagline                 String   @default("Independent Cybersecurity Research, Ethical Hacking & Threat Analysis")
   description             String   @default("In-depth technical security research, vulnerability write-ups, penetration testing guides, and defensive engineering.")
   logoUrl                 String?
-  contactEmail            String   @default("editorial@zerotrace.local")
+  contactEmail            String   @default("editorial@rootcause.local")
   socialLinksJson         Json?    // { github, x, linkedin, mastodon, youtube }
   adsenseClientId         String?
   gaMeasurementId         String?

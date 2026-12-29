@@ -16,7 +16,7 @@ export default async function AdminLayout({ children }) {
     redirect('/auth/login');
   }
 
-  let siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'ZeroTrace';
+  let siteName = process.env.NEXT_PUBLIC_SITE_NAME || 'Rootcause';
   try {
     const settings = await prisma.siteSetting.findUnique({
       where: { id: 'default' },

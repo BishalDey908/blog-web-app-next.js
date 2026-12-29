@@ -77,7 +77,7 @@ function LoginForm() {
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="admin@zerotrace.local"
+            placeholder="admin@rootcause.local"
           />
           <Input
             label="Password"

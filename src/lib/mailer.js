@@ -27,7 +27,7 @@ export async function sendMail({ to, subject, html, text }) {
     return { sent: false, previewMode: true, reason: 'SMTP_HOST not configured' };
   }
 
-  const fromName = process.env.SMTP_FROM_NAME || 'ZeroTrace Security Dispatch';
+  const fromName = process.env.SMTP_FROM_NAME || 'Rootcause Security Dispatch';
   const fromEmail = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER;
 
   const info = await transport.sendMail({
