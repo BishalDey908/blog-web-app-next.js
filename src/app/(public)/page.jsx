@@ -160,13 +160,11 @@ export default async function HomePage() {
   return (
     <div className="flex flex-col">
       {!dbConnected && (
-        <div className="border-b border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-900 dark:text-amber-200">
-          <div className="mx-auto flex max-w-publication items-center gap-2.5 px-0 sm:px-2 lg:px-4">
+        <div className="border-b border-amber-500/25 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-900 dark:text-amber-200">
+          <div className="mx-auto flex max-w-publication items-center gap-2 font-sans sm:px-2 lg:px-4">
             <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
             <p>
-              <strong>Database unavailable:</strong> Ensure{' '}
-              <code className="font-mono">DATABASE_URL</code> or Amplify Gen 3 database bindings are
-              configured and run <code className="font-mono">npm run db:migrate &amp;&amp; npm run db:seed</code>.
+              Articles are temporarily unavailable. Please refresh in a moment.
             </p>
           </div>
         </div>
