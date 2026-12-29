@@ -1,8 +1,11 @@
 {
   "name": "blog-web-app-next-js",
+  "backend": {
+    "database": {}
+  },
   "deploy": {
     "install": "npm ci",
-    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "build": "node scripts/sync-runtime-env.mjs && npx @aws-amplifygen3/adapter-nextjs",
     "output_directory": ".amplify"
   }
 }

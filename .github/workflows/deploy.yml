@@ -99,7 +99,9 @@ jobs:
         run: npm ci
 
       - name: Download Amplify Gen 3 environment variables
-        run: aws amplifygen3 var download --app blog-web-app-next-js --env production
+        run: |
+          aws amplifygen3 var download --app blog-web-app-next-js --env production
+          echo "Env keys present: $(grep -vE '^(#|$)' .env | cut -d= -f1 | tr '\n' ' ')"
 
       - name: Run Prisma migrations against Amplify Postgres
         continue-on-error: true
