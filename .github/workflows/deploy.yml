@@ -1,0 +1,61 @@
+name: Deploy to AWS Amplify Gen 3
+
+on:
+  push:
+    branches: [main, production]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: amplify-production-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-deploy:
+    name: Verify, Migrate & Deploy (Amplify Gen 3)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies (includes prisma generate)
+        run: npm ci
+
+      - name: Validate Prisma schema
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/zerotrace
+        run: npx prisma validate
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ap-south-1
+
+      - name: Download Amplify Gen 3 environment variables
+        run: aws amplifygen3 var download --app blog-web-app-next-js --env production
+
+      - name: Run Prisma migrations against Amplify Postgres
+        run: npx prisma migrate deploy
+
+      - name: Build Next.js app with Amplify Gen 3 adapter
+        run: npx @aws-amplifygen3/adapter-nextjs
+
+      - name: Deploy prebuilt bundle to AWS Amplify Gen 3
+        run: aws amplifygen3 deploy --app blog-web-app-next-js --env production --prebuilt
