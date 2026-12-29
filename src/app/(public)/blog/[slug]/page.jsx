@@ -169,7 +169,7 @@ export default async function ArticleDetailPage({ params }) {
                 {diff.label}
               </Badge>
               {wasUpdated && (
-                <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                <span className="inline-flex items-center gap-1.5 border-l-2 border-emerald-400 pl-2 text-[11px] font-medium text-emerald-200">
                   <RefreshCw className="h-3 w-3" aria-hidden="true" />
                   Updated {formatDate(post.contentUpdatedAt)}
                 </span>

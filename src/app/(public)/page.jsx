@@ -695,7 +695,7 @@ export default async function HomePage() {
 
         <div className="relative mx-auto grid max-w-publication items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-md border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-cyan-200">
+            <span className="inline-flex items-center border-l-2 border-blue-400 pl-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-200">
               Weekly Newsletter
             </span>
             <h2 className="font-display mt-4 text-3xl font-bold leading-tight tracking-[-0.03em] text-white sm:text-4xl">
