@@ -18,7 +18,7 @@ export function Footer({ settings, categories = [] }) {
               <BrandMark light />
               <div className="flex flex-col leading-none">
                 <span className="font-display text-lg font-bold tracking-[-0.03em]">{siteName}</span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-cyan-300/80">
+                <span className="text-[10px] font-medium tracking-wide text-cyan-300/80">
                   Cybersecurity &amp; Networking
                 </span>
               </div>
@@ -27,7 +27,7 @@ export function Footer({ settings, categories = [] }) {
               {settings?.description ||
                 'Independent publication covering offensive security research, networking protocols, Linux internals, and defensive engineering.'}
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-[11px] text-slate-400">
+            <div className="flex flex-wrap items-center gap-4 pt-1 font-sans text-[11px] text-slate-400">
               <Link href="/rss.xml" className="inline-flex items-center gap-1.5 transition-colors hover:text-cyan-300">
                 <Rss className="h-3.5 w-3.5" aria-hidden="true" /> RSS Feed
               </Link>
@@ -42,7 +42,7 @@ export function Footer({ settings, categories = [] }) {
 
           {/* Topics */}
           <div className="md:col-span-3">
-            <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
+            <h3 className="mb-3 font-sans text-[11px] font-semibold uppercase tracking-[0.06em] text-white">
               Topics
             </h3>
             <ul className="space-y-2 text-xs text-slate-400">
@@ -65,7 +65,7 @@ export function Footer({ settings, categories = [] }) {
 
           {/* Learning Tracks */}
           <div className="md:col-span-2">
-            <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
+            <h3 className="mb-3 font-sans text-[11px] font-semibold uppercase tracking-[0.06em] text-white">
               Paths
             </h3>
             <ul className="space-y-2 text-xs text-slate-400">
@@ -94,7 +94,7 @@ export function Footer({ settings, categories = [] }) {
 
           {/* Publication */}
           <div className="md:col-span-3">
-            <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
+            <h3 className="mb-3 font-sans text-[11px] font-semibold uppercase tracking-[0.06em] text-white">
               Publication
             </h3>
             <ul className="space-y-2 text-xs text-slate-400">
@@ -129,7 +129,7 @@ export function Footer({ settings, categories = [] }) {
                     href={social.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[11px] text-slate-400 transition-colors hover:text-white"
+                    className="font-sans text-[11px] text-slate-400 transition-colors hover:text-white"
                   >
                     GitHub
                   </a>
@@ -139,7 +139,7 @@ export function Footer({ settings, categories = [] }) {
                     href={social.x}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[11px] text-slate-400 transition-colors hover:text-white"
+                    className="font-sans text-[11px] text-slate-400 transition-colors hover:text-white"
                   >
                     X
                   </a>
@@ -149,7 +149,7 @@ export function Footer({ settings, categories = [] }) {
                     href={social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[11px] text-slate-400 transition-colors hover:text-white"
+                    className="font-sans text-[11px] text-slate-400 transition-colors hover:text-white"
                   >
                     LinkedIn
                   </a>
@@ -163,10 +163,10 @@ export function Footer({ settings, categories = [] }) {
           <p className="inline-flex items-center gap-2">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-cyan-400" aria-hidden="true" />
             <span>
-              &copy; {new Date().getFullYear()} {siteName}. Published strictly for authorized security research, education, and defense.
+              &copy; {new Date().getFullYear()} {siteName}. For education, defense, and authorized security testing.
             </span>
           </p>
-          <Link href="/admin" className="font-mono text-[11px] text-slate-400 transition-colors hover:text-white">
+          <Link href="/admin" className="font-sans text-[11px] text-slate-400 transition-colors hover:text-white">
             Editorial Console →
           </Link>
         </div>

@@ -55,13 +55,13 @@ export default function BookmarksPage() {
             >
               <div className="mb-2 flex items-center gap-2">
                 {post.category && <Badge variant="accent">{post.category.name}</Badge>}
-                <span className="inline-flex items-center gap-1 font-mono text-xs text-ink-faint">
+                <span className="inline-flex items-center gap-1 font-sans text-xs text-ink-faint">
                   <Clock className="h-3 w-3" /> {post.readingTimeMinutes} min
                 </span>
               </div>
               <h2 className="text-lg font-semibold text-ink">{post.title}</h2>
               {post.excerpt && <p className="mt-1 text-xs text-ink-muted">{post.excerpt}</p>}
-              <p className="mt-2 font-mono text-[11px] text-ink-faint">
+              <p className="mt-2 font-sans text-[11px] text-ink-faint">
                 {post.author?.displayName} · {formatDate(post.publishedAt)}
               </p>
             </Link>

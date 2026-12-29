@@ -46,7 +46,7 @@ export default async function SearchPage({ searchParams }) {
             <Breadcrumbs items={[{ label: 'Search' }]} />
           </div>
 
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-300">
+          <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-cyan-300">
             Index Query
           </span>
           <h1 className="font-display mt-2 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
@@ -108,7 +108,7 @@ export default async function SearchPage({ searchParams }) {
       <div className="mx-auto max-w-publication px-4 py-12 sm:px-6 lg:px-8">
         {q || categorySlug || difficulty ? (
           <>
-            <p className="mb-6 font-mono text-xs text-ink-faint">
+            <p className="mb-6 font-sans text-xs text-ink-faint">
               Found {results.total} {results.total === 1 ? 'result' : 'results'}
               {q ? ` for "${q}"` : ''}
             </p>
@@ -121,7 +121,7 @@ export default async function SearchPage({ searchParams }) {
                 </div>
                 {results.totalPages > 1 && (
                   <nav aria-label="Pagination" className="mt-12 flex items-center justify-between border-t border-border pt-6">
-                    <span className="font-mono text-xs text-ink-faint">
+                    <span className="font-sans text-xs text-ink-faint">
                       Page {results.page} of {results.totalPages}
                     </span>
                     <div className="flex gap-2">

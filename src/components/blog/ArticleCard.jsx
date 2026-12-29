@@ -50,7 +50,7 @@ export function ArticleCard({ post, variant = 'grid', fallbackIndex = 0, classNa
           {post.category && (
             <Link
               href={`/category/${post.category.slug}`}
-              className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-signal hover:underline"
+              className="mb-1 block font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-signal hover:underline"
             >
               {post.category.name}
             </Link>
@@ -58,7 +58,7 @@ export function ArticleCard({ post, variant = 'grid', fallbackIndex = 0, classNa
           <h4 className="font-display line-clamp-2 text-[13.5px] font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-accent">
             <Link href={`/blog/${post.slug}`}>{post.title}</Link>
           </h4>
-          <p className="mt-1 font-mono text-[10px] text-ink-faint">
+          <p className="mt-1 font-sans text-[10px] text-ink-faint">
             {post.readingTimeMinutes || 1} min read
           </p>
         </div>
@@ -128,12 +128,12 @@ export function ArticleCard({ post, variant = 'grid', fallbackIndex = 0, classNa
               <span>·</span>
               <time
                 dateTime={post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined}
-                className="font-mono text-[10.5px]"
+                className="font-sans text-[10.5px]"
               >
                 {formatDate(post.publishedAt)}
               </time>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10.5px] tabular-nums">
+            <span className="inline-flex shrink-0 items-center gap-1 font-sans text-[10.5px] tabular-nums">
               <Clock className="h-3 w-3 text-signal" aria-hidden="true" />
               {post.readingTimeMinutes || 1} min
             </span>
@@ -211,12 +211,12 @@ export function ArticleCard({ post, variant = 'grid', fallbackIndex = 0, classNa
           <span>·</span>
           <time
             dateTime={post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined}
-            className="font-mono text-[10.5px]"
+            className="font-sans text-[10.5px]"
           >
             {formatDate(post.publishedAt)}
           </time>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10.5px] tabular-nums">
+        <span className="inline-flex shrink-0 items-center gap-1 font-sans text-[10.5px] tabular-nums">
           <Clock className="h-3 w-3 text-signal" aria-hidden="true" />
           {post.readingTimeMinutes || 1}m
         </span>

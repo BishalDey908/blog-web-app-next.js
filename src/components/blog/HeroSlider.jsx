@@ -69,9 +69,9 @@ export function HeroSlider({ slides = [], fallbackTagline = '', fallbackDescript
         {!activeSlide ? (
           <div className="grid min-h-[380px] items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-md border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-cyan-200">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-md border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-cyan-200">
                 <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-                Independent Security &amp; Network Publication
+                Cybersecurity &amp; Networking
               </div>
               <h1 className="font-display text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
                 {fallbackTagline || 'Cybersecurity Research, Ethical Hacking & Network Engineering'}
@@ -124,7 +124,7 @@ export function HeroSlider({ slides = [], fallbackTagline = '', fallbackDescript
                 {/* Left Editorial Column */}
                 <div className="lg:col-span-7">
                   <div className="mb-5 flex flex-wrap items-center gap-2.5">
-                    <span className="inline-flex items-center gap-2 rounded-md border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-cyan-200">
+                    <span className="inline-flex items-center gap-2 rounded-md border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-cyan-200">
                       <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
                       {total > 1 ? `Featured ${String(index + 1).padStart(2, '0')}` : 'Featured Research'}
                     </span>
@@ -136,7 +136,7 @@ export function HeroSlider({ slides = [], fallbackTagline = '', fallbackDescript
                       </Link>
                     )}
                     {activeSlide.difficulty && (
-                      <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">
+                      <span className="font-sans text-[10px] uppercase tracking-[0.06em] text-slate-400">
                         {DIFFICULTY_MAP[activeSlide.difficulty] || 'Research'}
                       </span>
                     )}
@@ -179,14 +179,14 @@ export function HeroSlider({ slides = [], fallbackTagline = '', fallbackDescript
                         <span className="text-slate-600">/</span>
                         <time
                           dateTime={new Date(activeSlide.publishedAt).toISOString()}
-                          className="font-mono text-[11px]"
+                          className="font-sans text-[11px]"
                         >
                           {formatDate(activeSlide.publishedAt)}
                         </time>
                       </>
                     )}
                     <span className="text-slate-600">/</span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] tabular-nums">
+                    <span className="inline-flex items-center gap-1 font-sans text-[11px] tabular-nums">
                       <Clock className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
                       {activeSlide.readingTimeMinutes || 1} min read
                     </span>
@@ -228,11 +228,11 @@ export function HeroSlider({ slides = [], fallbackTagline = '', fallbackDescript
                       className="absolute inset-0 bg-gradient-to-t from-[#070b14]/80 via-[#070b14]/15 to-transparent"
                     />
                     <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#09101f]/75 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-200 backdrop-blur-md">
+                      <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#09101f]/75 px-2.5 py-1 font-sans text-[10px] uppercase tracking-wider text-slate-200 backdrop-blur-md">
                         <ShieldCheck className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
                         Technical Briefing
                       </span>
-                      <span className="rounded-md border border-white/15 bg-[#09101f]/75 px-2 py-1 font-mono text-[10px] text-cyan-300 backdrop-blur-md">
+                      <span className="rounded-md border border-white/15 bg-[#09101f]/75 px-2 py-1 font-sans text-[10px] text-cyan-300 backdrop-blur-md">
                         Open →
                       </span>
                     </div>
@@ -267,7 +267,7 @@ export function HeroSlider({ slides = [], fallbackTagline = '', fallbackDescript
                         <div className="flex items-start gap-2">
                           <span
                             className={cn(
-                              'font-mono text-[10px] tabular-nums',
+                              'font-sans text-[10px] tabular-nums',
                               isActive ? 'text-cyan-300' : 'text-slate-500'
                             )}
                           >
@@ -288,7 +288,7 @@ export function HeroSlider({ slides = [], fallbackTagline = '', fallbackDescript
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2">
-                  <span className="mr-1 font-mono text-[11px] tabular-nums text-slate-400">
+                  <span className="mr-1 font-sans text-[11px] tabular-nums text-slate-400">
                     {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
                   </span>
                   <button

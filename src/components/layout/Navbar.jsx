@@ -142,8 +142,8 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
             <span className="font-display text-[17px] font-bold tracking-[-0.03em] text-ink">
               {siteName}
             </span>
-            <span className="hidden font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-ink-faint sm:block">
-              Sec &amp; Net Research
+            <span className="hidden text-[10px] font-medium tracking-wide text-ink-faint sm:block">
+              Security &amp; Networking
             </span>
           </div>
         </Link>
@@ -185,8 +185,8 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
                   className="absolute left-1/2 top-full mt-2.5 w-[560px] -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-surface p-4 shadow-2xl shadow-slate-950/15 dark:shadow-black/60"
                 >
                   <div className="mb-3 flex items-center justify-between border-b border-border pb-2.5">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-faint">
-                      Browse Research Tracks
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-faint">
+                      Topics
                     </span>
                     <Link
                       href="/blog"
@@ -214,7 +214,7 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
                               {cat.name}
                             </span>
                           </div>
-                          <span className="ml-2 shrink-0 rounded bg-subtle px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-ink-faint group-hover/item:bg-surface">
+                          <span className="ml-2 shrink-0 rounded bg-subtle px-1.5 py-0.5 font-sans text-[10px] tabular-nums text-ink-faint group-hover/item:bg-surface">
                             {cat._count?.posts ?? 0}
                           </span>
                         </Link>
@@ -229,7 +229,7 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
                     </span>
                     <Link
                       href="/blog?difficulty=ADVANCED"
-                      className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent hover:underline"
+                      className="font-sans text-[10px] font-semibold uppercase tracking-wider text-accent hover:underline"
                     >
                       Advanced →
                     </Link>
@@ -373,7 +373,7 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
 
               {categories.length > 0 && (
                 <div className="border-t border-border pt-3">
-                  <p className="mb-2 px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-faint">
+                  <p className="mb-2 px-3 font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-ink-faint">
                     Topics
                   </p>
                   <div className="grid grid-cols-2 gap-1 px-2">

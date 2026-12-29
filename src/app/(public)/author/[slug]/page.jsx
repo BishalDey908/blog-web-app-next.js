@@ -94,7 +94,7 @@ export default async function AuthorProfilePage({ params, searchParams }) {
                 </div>
               )}
 
-              <div className="flex flex-wrap gap-4 pt-2 font-mono text-xs text-slate-300">
+              <div className="flex flex-wrap gap-4 pt-2 font-sans text-xs text-slate-300">
                 {author.githubHandle && (
                   <a
                     href={`https://github.com/${author.githubHandle.replace(/^@/, '')}`}
@@ -156,7 +156,7 @@ export default async function AuthorProfilePage({ params, searchParams }) {
 
             {archive.totalPages > 1 && (
               <nav aria-label="Pagination" className="mt-12 flex items-center justify-between border-t border-border pt-6">
-                <span className="font-mono text-xs text-ink-faint">
+                <span className="font-sans text-xs text-ink-faint">
                   Page {archive.page} of {archive.totalPages}
                 </span>
                 <div className="flex gap-2">

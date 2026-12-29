@@ -28,7 +28,7 @@ export function AdSlotRenderer({ placement, className }) {
         className
       )}
     >
-      <span className="mb-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-faint">
+      <span className="mb-2 font-sans text-[10px] font-medium uppercase tracking-[0.06em] text-ink-faint">
         Sponsored
       </span>
 

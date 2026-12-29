@@ -62,7 +62,7 @@ export function BookmarkButton({ postId, initialCount = 0 }) {
     >
       <Bookmark className={cn('h-3.5 w-3.5', bookmarked && 'fill-accent text-accent')} aria-hidden="true" />
       <span>{bookmarked ? 'Saved' : 'Save'}</span>
-      <span className="font-mono text-[11px] text-ink-faint">({count})</span>
+      <span className="font-sans text-[11px] text-ink-faint">({count})</span>
     </Button>
   );
 }

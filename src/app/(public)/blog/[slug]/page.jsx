@@ -169,7 +169,7 @@ export default async function ArticleDetailPage({ params }) {
                 {diff.label}
               </Badge>
               {wasUpdated && (
-                <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
                   <RefreshCw className="h-3 w-3" aria-hidden="true" />
                   Updated {formatDate(post.contentUpdatedAt)}
                 </span>
@@ -213,14 +213,14 @@ export default async function ArticleDetailPage({ params }) {
                     <span className="text-slate-600">/</span>
                     <time
                       dateTime={new Date(post.publishedAt).toISOString()}
-                      className="font-mono text-[11px]"
+                      className="font-sans text-[11px]"
                     >
                       {formatDate(post.publishedAt)}
                     </time>
                   </>
                 )}
                 <span className="text-slate-600">/</span>
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] tabular-nums text-cyan-300">
+                <span className="inline-flex items-center gap-1 font-sans text-[11px] tabular-nums text-cyan-300">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                   {post.readingTimeMinutes || 1} min read
                 </span>
@@ -252,7 +252,7 @@ export default async function ArticleDetailPage({ params }) {
                   />
                 </div>
                 {post.featuredImage?.caption && (
-                  <figcaption className="mt-2.5 text-center font-mono text-[11px] text-ink-faint">
+                  <figcaption className="mt-2.5 text-center font-sans text-[11px] text-ink-faint">
                     {post.featuredImage.caption}
                   </figcaption>
                 )}
@@ -262,7 +262,7 @@ export default async function ArticleDetailPage({ params }) {
             {/* Mobile Collapsible Table of Contents */}
             {tocItems.length > 0 && (
               <details className="mb-8 rounded-xl border border-border bg-surface lg:hidden">
-                <summary className="flex cursor-pointer items-center justify-between px-4 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+                <summary className="flex cursor-pointer items-center justify-between px-4 py-3 font-sans text-xs font-semibold uppercase tracking-wider text-ink">
                   <span className="inline-flex items-center gap-2">
                     <List className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
                     On This Page ({tocItems.length})
@@ -288,14 +288,14 @@ export default async function ArticleDetailPage({ params }) {
               {/* Inline Tags */}
               {post.tags?.length > 0 && (
                 <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-border pt-6">
-                  <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
+                  <span className="mr-1 font-sans text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
                     Filed under:
                   </span>
                   {post.tags.map(({ tag }) => (
                     <Link
                       key={tag.id}
                       href={`/tag/${tag.slug}`}
-                      className="rounded-md border border-border bg-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-accent"
+                      className="rounded-md border border-border bg-subtle px-2.5 py-1 font-sans text-[11px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-accent"
                     >
                       #{tag.name}
                     </Link>
@@ -346,7 +346,7 @@ export default async function ArticleDetailPage({ params }) {
                     href={`/blog/${previousPost.slug}`}
                     className="editorial-card-hover rounded-xl border border-border bg-surface p-5"
                   >
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+                    <span className="inline-flex items-center gap-1 font-sans text-[10px] uppercase tracking-wider text-ink-faint">
                       <ArrowLeft className="h-3.5 w-3.5" /> Previous
                     </span>
                     <p className="font-display mt-1.5 line-clamp-2 text-sm font-bold text-ink">
@@ -362,7 +362,7 @@ export default async function ArticleDetailPage({ params }) {
                     href={`/blog/${nextPost.slug}`}
                     className="editorial-card-hover rounded-xl border border-border bg-surface p-5 text-right"
                   >
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+                    <span className="inline-flex items-center gap-1 font-sans text-[10px] uppercase tracking-wider text-ink-faint">
                       Next <ArrowRight className="h-3.5 w-3.5" />
                     </span>
                     <p className="font-display mt-1.5 line-clamp-2 text-sm font-bold text-ink">
@@ -441,7 +441,7 @@ export default async function ArticleDetailPage({ params }) {
           <section aria-label="Related research" className="mt-16 border-t border-border pt-12">
             <div className="mb-7 flex items-end justify-between gap-4">
               <div>
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-signal">
+                <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-signal">
                   Keep Exploring
                 </span>
                 <h2 className="font-display mt-1 text-2xl font-bold tracking-[-0.025em] text-ink">

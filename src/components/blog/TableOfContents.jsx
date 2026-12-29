@@ -30,7 +30,7 @@ export function TableOfContents({ items = [] }) {
 
   return (
     <nav aria-label="Table of contents" className="rounded-xl border border-border bg-surface p-5">
-      <div className="mb-3 flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink">
+      <div className="mb-3 flex items-center gap-2 font-sans text-[10.5px] font-semibold uppercase tracking-[0.06em] text-ink">
         <List className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
         On This Page
       </div>

@@ -87,12 +87,12 @@ export function NewsletterForm({ compact = false, variant = 'default', className
           <Mail className="h-4 w-4" aria-hidden="true" />
         </span>
         <div>
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-signal">
-            Weekly Briefing
+          <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-signal">
+            Newsletter
           </span>
-          <h3 className="font-display text-sm font-bold text-ink">Rootcause Security Dispatch</h3>
+          <h3 className="font-display text-sm font-bold text-ink">Weekly Security Notes</h3>
           <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-            Vulnerability write-ups, networking deep dives, and practical defense guides. Zero spam.
+            New write-ups, networking guides, and tutorials sent once a week.
           </p>
         </div>
       </div>

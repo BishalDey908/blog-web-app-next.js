@@ -52,7 +52,7 @@ export default async function TagArchivePage({ params, searchParams }) {
           {tag.description && (
             <p className="mt-2 max-w-2xl text-sm text-slate-300">{tag.description}</p>
           )}
-          <p className="mt-3 font-mono text-xs text-cyan-300">
+          <p className="mt-3 font-sans text-xs text-cyan-300">
             {archive.total} published {archive.total === 1 ? 'article' : 'articles'}
           </p>
         </div>
@@ -73,7 +73,7 @@ export default async function TagArchivePage({ params, searchParams }) {
 
         {archive.totalPages > 1 && (
           <nav aria-label="Pagination" className="mt-12 flex items-center justify-between border-t border-border pt-6">
-            <span className="font-mono text-xs text-ink-faint">
+            <span className="font-sans text-xs text-ink-faint">
               Page {archive.page} of {archive.totalPages}
             </span>
             <div className="flex gap-2">

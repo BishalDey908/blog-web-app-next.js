@@ -54,7 +54,7 @@ export default async function BlogArchivePage({ searchParams }) {
           <div className="[&_a]:text-slate-300 [&_a:hover]:text-cyan-300 [&_span]:text-slate-400">
             <Breadcrumbs items={[{ label: 'Articles' }]} />
           </div>
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-300">
+          <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-cyan-300">
             Publication Archive
           </span>
           <h1 className="font-display mt-2 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
@@ -134,7 +134,7 @@ export default async function BlogArchivePage({ searchParams }) {
 
             {archive.totalPages > 1 && (
               <nav aria-label="Pagination" className="mt-12 flex items-center justify-between border-t border-border pt-6">
-                <span className="font-mono text-xs text-ink-faint">
+                <span className="font-sans text-xs text-ink-faint">
                   Page {archive.page} of {archive.totalPages} ({archive.total} articles)
                 </span>
                 <div className="flex items-center gap-2">

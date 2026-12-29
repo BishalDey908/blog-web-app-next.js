@@ -6,7 +6,7 @@ export function Breadcrumbs({ items = [] }) {
 
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
-      <ol className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-ink-faint">
+      <ol className="flex flex-wrap items-center gap-1.5 font-sans text-[11px] text-ink-faint">
         <li>
           <Link href="/" className="transition-colors hover:text-accent">
             Home

@@ -187,13 +187,13 @@ export default async function HomePage() {
         >
           <div className="mx-auto max-w-publication px-4 py-5 sm:px-6 lg:px-8">
             <div className="mb-3 flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-signal">
+              <span className="inline-flex items-center gap-2 font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-signal">
                 <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
                 Trending Dispatch
               </span>
               <Link
                 href="/blog?sort=popular"
-                className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted transition-colors hover:text-accent"
+                className="font-sans text-[10px] font-semibold uppercase tracking-wider text-ink-muted transition-colors hover:text-accent"
               >
                 Most Read →
               </Link>
@@ -207,11 +207,11 @@ export default async function HomePage() {
                 >
                   <div>
                     <div className="mb-1.5 flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold tabular-nums text-accent">
+                      <span className="font-sans text-xs font-bold tabular-nums text-accent">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       {post.category && (
-                        <span className="truncate font-mono text-[10px] uppercase tracking-wider text-ink-faint">
+                        <span className="truncate font-sans text-[10px] uppercase tracking-wider text-ink-faint">
                           {post.category.name}
                         </span>
                       )}
@@ -220,7 +220,7 @@ export default async function HomePage() {
                       {post.title}
                     </h2>
                   </div>
-                  <span className="mt-2 font-mono text-[10px] tabular-nums text-ink-faint">
+                  <span className="mt-2 font-sans text-[10px] tabular-nums text-ink-faint">
                     {post.readingTimeMinutes || 1} min read
                   </span>
                 </Link>
@@ -241,7 +241,7 @@ export default async function HomePage() {
       <section className="mx-auto w-full max-w-publication px-4 py-14 sm:px-6 lg:px-8">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-signal">
+            <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-signal">
               Editorial Selection
             </span>
             <h2 className="font-display mt-1 text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[1.75rem]">
@@ -311,14 +311,14 @@ export default async function HomePage() {
                         </Link>
                       )}
                       <span>·</span>
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] tabular-nums">
+                      <span className="inline-flex items-center gap-1 font-sans text-[11px] tabular-nums">
                         <Clock className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
                         {spotlightPost.readingTimeMinutes || 1} min
                       </span>
                     </div>
                     <Link
                       href={`/blog/${spotlightPost.slug}`}
-                      className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent hover:underline"
+                      className="font-sans text-[11px] font-semibold uppercase tracking-wider text-accent hover:underline"
                     >
                       Read →
                     </Link>
@@ -342,7 +342,7 @@ export default async function HomePage() {
                 </h3>
                 <Link
                   href="/blog?sort=updated"
-                  className="font-mono text-[10px] uppercase tracking-wider text-ink-faint hover:text-accent"
+                  className="font-sans text-[10px] uppercase tracking-wider text-ink-faint hover:text-accent"
                 >
                   All
                 </Link>
@@ -355,7 +355,7 @@ export default async function HomePage() {
                   {(updatedPosts.length > 0 ? updatedPosts : latestPosts.slice(0, 4)).map((post) => (
                     <li key={post.id} className="py-3 first:pt-0 last:pb-0">
                       <Link href={`/blog/${post.slug}`} className="group block">
-                        <div className="mb-1 flex items-center justify-between gap-2 font-mono text-[10px]">
+                        <div className="mb-1 flex items-center justify-between gap-2 font-sans text-[10px]">
                           <span className="truncate uppercase tracking-wider text-signal">
                             {post.category?.name || 'Advisory'}
                           </span>
@@ -379,7 +379,7 @@ export default async function HomePage() {
             <div className="mt-5 border-t border-border pt-3.5">
               <Link
                 href="/blog?sort=updated"
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-border bg-subtle/70 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-ink-muted transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-border bg-subtle/70 py-2 font-sans text-[10.5px] font-semibold uppercase tracking-wider text-ink-muted transition-colors hover:border-accent hover:text-accent"
               >
                 Browse Revised Tutorials <ArrowRight className="h-3 w-3" />
               </Link>
@@ -394,7 +394,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
             <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-signal">
+                <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-signal">
                   Knowledge Index
                 </span>
                 <h2 className="font-display mt-1 text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[1.75rem]">
@@ -427,7 +427,7 @@ export default async function HomePage() {
                       <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-accent transition-colors group-hover:border-accent/40 group-hover:bg-accent-soft">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
-                      <span className="rounded bg-surface px-2 py-0.5 font-mono text-[10px] tabular-nums text-ink-faint border border-border">
+                      <span className="rounded bg-surface px-2 py-0.5 font-sans text-[10px] tabular-nums text-ink-faint border border-border">
                         {cat._count?.posts ?? 0} posts
                       </span>
                     </div>
@@ -437,7 +437,7 @@ export default async function HomePage() {
                     <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted">
                       {cat.description || `Technical articles, field guides, and analysis in ${cat.name}.`}
                     </p>
-                    <span className="mt-3.5 inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-faint transition-colors group-hover:text-accent">
+                    <span className="mt-3.5 inline-flex items-center gap-1 font-sans text-[10px] font-semibold uppercase tracking-wider text-ink-faint transition-colors group-hover:text-accent">
                       Explore <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                     </span>
                   </Link>
@@ -454,7 +454,7 @@ export default async function HomePage() {
           <div className="lg:col-span-8">
             <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-signal">
+                <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-signal">
                   Fresh Research
                 </span>
                 <h2 className="font-display mt-1 text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[1.75rem]">
@@ -521,7 +521,7 @@ export default async function HomePage() {
                       <Link
                         key={tag.id}
                         href={`/tag/${tag.slug}`}
-                        className="rounded-md border border-border bg-subtle px-2.5 py-1 font-mono text-[10.5px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-accent"
+                        className="rounded-md border border-border bg-subtle px-2.5 py-1 font-sans text-[10.5px] font-medium text-ink-muted transition-colors hover:border-accent hover:text-accent"
                       >
                         #{tag.name}
                       </Link>
@@ -542,12 +542,12 @@ export default async function HomePage() {
         <div className="relative mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-300">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-cyan-300">
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                Cybersecurity &amp; Networking Insights
+                Core Tracks
               </span>
               <h2 className="font-display mt-2 max-w-2xl text-2xl font-bold tracking-[-0.025em] text-white sm:text-3xl">
-                Built as a Technical Knowledge Platform — Not Just a News Feed
+                Cybersecurity &amp; Networking Guides
               </h2>
             </div>
             <Link
@@ -569,7 +569,7 @@ export default async function HomePage() {
                 >
                   <div>
                     <div className="mb-5 flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-semibold tracking-[0.12em] text-cyan-300">
+                      <span className="font-sans text-[10px] font-semibold tracking-[0.06em] text-cyan-300">
                         {item.code}
                       </span>
                       <Icon className="h-4 w-4 text-slate-400 transition-colors group-hover:text-cyan-300" aria-hidden="true" />
@@ -581,7 +581,7 @@ export default async function HomePage() {
                       {item.desc}
                     </p>
                   </div>
-                  <span className="mt-6 inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-cyan-300">
+                  <span className="mt-6 inline-flex items-center gap-1.5 font-sans text-[10.5px] font-semibold uppercase tracking-wider text-cyan-300">
                     Dive in <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                   </span>
                 </Link>
@@ -595,7 +595,7 @@ export default async function HomePage() {
       <section className="mx-auto w-full max-w-publication px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-signal">
+            <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-signal">
               Structured Reading
             </span>
             <h2 className="font-display mt-1 text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[1.75rem]">
@@ -614,7 +614,7 @@ export default async function HomePage() {
                 >
                   <div>
                     <div className="mb-1.5 flex items-center gap-2.5">
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
+                      <span className="font-sans text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
                         {path.level}
                       </span>
                       <Badge variant={path.variant}>{path.badge}</Badge>
@@ -631,7 +631,7 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-5">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-signal">
+            <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-signal">
               Editorial Team
             </span>
             <h2 className="font-display mt-1 text-2xl font-bold tracking-[-0.025em] text-ink sm:text-[1.75rem]">
@@ -667,7 +667,7 @@ export default async function HomePage() {
                       <p className="truncate text-xs text-ink-muted">
                         {author.headline || 'Security Researcher & Contributor'}
                       </p>
-                      <span className="mt-1 block font-mono text-[10px] text-ink-faint">
+                      <span className="mt-1 block font-sans text-[10px] text-ink-faint">
                         {author._count?.posts ?? 0} published {author._count?.posts === 1 ? 'article' : 'articles'}
                       </span>
                     </div>
@@ -697,21 +697,21 @@ export default async function HomePage() {
 
         <div className="relative mx-auto grid max-w-publication items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-md border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-cyan-200">
-              Weekly · Zero Spam · Unsubscribe Anytime
+            <span className="inline-flex items-center gap-2 rounded-md border border-cyan-400/25 bg-cyan-400/10 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-cyan-200">
+              Weekly Newsletter
             </span>
             <h2 className="font-display mt-4 text-3xl font-bold leading-tight tracking-[-0.03em] text-white sm:text-4xl">
-              Stay ahead of real-world threats &amp; network architecture.
+              Get new write-ups and networking guides in your inbox.
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
-              Get original vulnerability research, packet-level networking explainers, and practical security tutorials delivered directly to your inbox every week.
+              One short email a week covering security research, practical labs, and real-world network engineering.
             </p>
           </div>
           <div className="lg:col-span-6 lg:pl-8">
             <div className="rounded-xl border border-white/15 bg-white/[0.04] p-6 backdrop-blur-md">
               <NewsletterForm variant="band" />
-              <p className="mt-3 font-mono text-[10px] text-slate-400">
-                Double opt-in confirmation enabled. Privacy-first — we never sell reader emails.
+              <p className="mt-3 text-xs text-slate-400">
+                Confirm once by email. Unsubscribe anytime.
               </p>
             </div>
           </div>
