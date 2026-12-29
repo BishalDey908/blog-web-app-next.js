@@ -6,6 +6,14 @@ import { ArticleCard, resolveArticleImage } from '@/components/blog/ArticleCard'
 import { HeroSlider } from '@/components/blog/HeroSlider';
 import { EditorialCarousel } from '@/components/blog/EditorialCarousel';
 import { ParallaxBanner } from '@/components/blog/ParallaxBanner';
+import {
+  MaskReveal,
+  ParallaxFrame,
+  ScrollReveal,
+  SectionRule,
+  StaggerGroup,
+  StaggerItem,
+} from '@/components/motion/ScrollReveal';
 import { NewsletterForm } from '@/components/newsletter/NewsletterForm';
 import { AdSlotRenderer } from '@/components/ads/AdSlotRenderer';
 import { formatDate } from '@/lib/utils';
@@ -165,29 +173,33 @@ export default async function HomePage() {
                 See all →
               </Link>
             </div>
-            <div className="grid divide-y divide-border lg:grid-cols-5 lg:divide-x lg:divide-y-0">
+            <StaggerGroup
+              stagger={0.06}
+              className="grid divide-y divide-border lg:grid-cols-5 lg:divide-x lg:divide-y-0"
+            >
               {trendingStrip.map((post, idx) => (
-                <Link
-                  key={post.id}
-                  href={`/blog/${post.slug}`}
-                  className="group flex items-start gap-3 py-3.5 lg:px-5 lg:py-0 lg:first:pl-0 lg:last:pr-0"
-                >
-                  <span className="font-display text-2xl font-bold leading-none tabular-nums text-border-strong transition-colors group-hover:text-accent">
-                    {idx + 1}
-                  </span>
-                  <div className="min-w-0">
-                    {post.category && (
-                      <span className="mb-1 block text-[10px] font-bold uppercase tracking-[0.08em] text-accent-ink">
-                        {post.category.name}
-                      </span>
-                    )}
-                    <p className="font-display line-clamp-2 text-[13.5px] font-bold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-accent">
-                      {post.title}
-                    </p>
-                  </div>
-                </Link>
+                <StaggerItem key={post.id} y={14}>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="group flex items-start gap-3 py-3.5 lg:px-5 lg:py-0 lg:first:pl-0 lg:last:pr-0"
+                  >
+                    <span className="font-display text-2xl font-bold leading-none tabular-nums text-border-strong transition-colors group-hover:text-accent">
+                      {idx + 1}
+                    </span>
+                    <div className="min-w-0">
+                      {post.category && (
+                        <span className="mb-1 block text-[10px] font-bold uppercase tracking-[0.08em] text-accent-ink">
+                          {post.category.name}
+                        </span>
+                      )}
+                      <p className="font-display line-clamp-2 text-[13.5px] font-bold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-accent">
+                        {post.title}
+                      </p>
+                    </div>
+                  </Link>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
           </div>
         </section>
       )}
@@ -203,30 +215,34 @@ export default async function HomePage() {
       {/* BAND 3 (Warm Editorial Paper Gradient) — Asymmetric Newspaper Front Page */}
       <section className="band-paper section-edge py-16 lg:py-20">
         <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
-          <div className="section-rule mb-8 flex items-baseline justify-between pt-3">
-            <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-[1.9rem]">
-              Top Stories
-            </h2>
+          <SectionRule className="mb-8 flex items-baseline justify-between">
+            <MaskReveal>
+              <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-[1.9rem]">
+                Top Stories
+              </h2>
+            </MaskReveal>
             <Link href="/blog" className="text-xs font-bold uppercase tracking-[0.08em] text-ink-muted hover:text-accent">
               Full Archive →
             </Link>
-          </div>
+          </SectionRule>
 
           <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <ScrollReveal className="lg:col-span-7">
               {leadStory ? (
                 <article className="group">
                   <Link
                     href={`/blog/${leadStory.slug}`}
-                    className="relative mb-5 block aspect-[16/10] w-full overflow-hidden bg-subtle"
+                    className="mb-5 block aspect-[16/10] w-full bg-subtle"
                   >
-                    <Image
-                      src={resolveArticleImage(leadStory, 1)}
-                      alt={leadStory.featuredImage?.altText || leadStory.title}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 720px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-                    />
+                    <ParallaxFrame shift={18} className="h-full w-full">
+                      <Image
+                        src={resolveArticleImage(leadStory, 1)}
+                        alt={leadStory.featuredImage?.altText || leadStory.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 720px"
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                    </ParallaxFrame>
                   </Link>
                   {leadStory.category && (
                     <Link
@@ -263,9 +279,9 @@ export default async function HomePage() {
                   Publish your first article inside the Admin Console to feature it here.
                 </p>
               )}
-            </div>
+            </ScrollReveal>
 
-            <aside className="lg:col-span-5 lg:border-l lg:border-border lg:pl-10">
+            <ScrollReveal delay={0.12} className="lg:col-span-5 lg:border-l lg:border-border lg:pl-10">
               <div className="mb-4 flex items-baseline justify-between border-b border-ink pb-2">
                 <h3 className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink">
                   Recently Updated
@@ -285,7 +301,7 @@ export default async function HomePage() {
                   ))}
                 </ul>
               )}
-            </aside>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -362,43 +378,49 @@ export default async function HomePage() {
       <section className="band-coverage section-edge border-b border-border py-16 lg:py-20">
         <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-4">
+            <ScrollReveal className="lg:col-span-4">
               <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-accent-ink">
                 Coverage
               </p>
-              <h2 className="font-display text-3xl font-bold leading-tight tracking-[-0.03em] text-ink sm:text-4xl">
-                What we write about.
-              </h2>
+              <MaskReveal>
+                <h2 className="font-display text-3xl font-bold leading-tight tracking-[-0.03em] text-ink sm:text-4xl">
+                  What we write about.
+                </h2>
+              </MaskReveal>
               <p className="mt-4 text-sm leading-relaxed text-ink-muted">
                 Deep hands-on write-ups across offense, defense, Linux, and network infrastructure.
               </p>
-            </div>
+            </ScrollReveal>
 
-            <div className="divide-y divide-border-strong border-y border-border-strong lg:col-span-8">
+            <StaggerGroup
+              stagger={0.07}
+              className="divide-y divide-border-strong border-y border-border-strong lg:col-span-8"
+            >
               {coverageRows.map((row) => (
-                <Link
-                  key={row.num}
-                  href={row.href}
-                  className="group flex items-start justify-between gap-6 py-6 transition-colors hover:bg-ink/[0.03] sm:items-center sm:px-3"
-                >
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
-                    <span className="font-display text-sm font-bold tabular-nums text-accent-ink">
-                      {row.num}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
-                        {row.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-ink-muted">{row.summary}</p>
+                <StaggerItem key={row.num} y={16}>
+                  <Link
+                    href={row.href}
+                    className="group flex items-start justify-between gap-6 py-6 transition-colors hover:bg-ink/[0.03] sm:items-center sm:px-3"
+                  >
+                    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
+                      <span className="font-display text-sm font-bold tabular-nums text-accent-ink">
+                        {row.num}
+                      </span>
+                      <div>
+                        <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
+                          {row.title}
+                        </h3>
+                        <p className="mt-1 text-sm text-ink-muted">{row.summary}</p>
+                      </div>
                     </div>
-                  </div>
-                  <ArrowRight
-                    className="mt-1 h-5 w-5 shrink-0 text-ink-faint transition-transform duration-200 group-hover:translate-x-1.5 group-hover:text-accent sm:mt-0"
-                    aria-hidden="true"
-                  />
-                </Link>
+                    <ArrowRight
+                      className="mt-1 h-5 w-5 shrink-0 text-ink-faint transition-transform duration-200 group-hover:translate-x-1.5 group-hover:text-accent sm:mt-0"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
           </div>
         </div>
       </section>
@@ -459,26 +481,32 @@ export default async function HomePage() {
         <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <div className="section-rule mb-8 flex items-baseline justify-between pt-3">
-                <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-[1.9rem]">
-                  Latest Articles
-                </h2>
+              <SectionRule className="mb-8 flex items-baseline justify-between">
+                <MaskReveal>
+                  <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-[1.9rem]">
+                    Latest Articles
+                  </h2>
+                </MaskReveal>
                 <Link href="/blog" className="text-xs font-bold uppercase tracking-[0.08em] text-accent-ink hover:underline">
                   View all →
                 </Link>
-              </div>
+              </SectionRule>
 
               {!horizontalLatest ? (
                 <p className="py-10 text-sm text-ink-muted">No published articles yet.</p>
               ) : (
                 <div className="space-y-8">
-                  <ArticleCard post={horizontalLatest} variant="horizontal" fallbackIndex={0} />
+                  <ScrollReveal>
+                    <ArticleCard post={horizontalLatest} variant="horizontal" fallbackIndex={0} />
+                  </ScrollReveal>
                   {gridLatest.length > 0 && (
-                    <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2">
+                    <StaggerGroup stagger={0.07} className="grid gap-x-7 gap-y-10 sm:grid-cols-2">
                       {gridLatest.map((post, idx) => (
-                        <ArticleCard key={post.id} post={post} variant="grid" fallbackIndex={idx + 1} />
+                        <StaggerItem key={post.id}>
+                          <ArticleCard post={post} variant="grid" fallbackIndex={idx + 1} />
+                        </StaggerItem>
                       ))}
-                    </div>
+                    </StaggerGroup>
                   )}
                 </div>
               )}
@@ -532,67 +560,73 @@ export default async function HomePage() {
         <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="section-rule mb-6 pt-3">
-                <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
-                  Browse by Level
-                </h2>
-              </div>
-              <div className="divide-y divide-border border-b border-border">
+              <SectionRule className="mb-6">
+                <MaskReveal>
+                  <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
+                    Browse by Level
+                  </h2>
+                </MaskReveal>
+              </SectionRule>
+              <StaggerGroup stagger={0.07} className="divide-y divide-border border-b border-border">
                 {readingLevels.map((lvl) => (
-                  <Link
-                    key={lvl.label}
-                    href={lvl.href}
-                    className="group flex items-center justify-between gap-6 py-5"
-                  >
-                    <div>
-                      <h3 className="font-display text-lg font-bold text-ink transition-colors group-hover:text-accent">
-                        {lvl.label}
-                      </h3>
-                      <p className="mt-1 text-sm text-ink-muted">{lvl.desc}</p>
-                    </div>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-ink-faint transition-transform group-hover:translate-x-1 group-hover:text-accent" />
-                  </Link>
+                  <StaggerItem key={lvl.label} y={14}>
+                    <Link
+                      href={lvl.href}
+                      className="group flex items-center justify-between gap-6 py-5"
+                    >
+                      <div>
+                        <h3 className="font-display text-lg font-bold text-ink transition-colors group-hover:text-accent">
+                          {lvl.label}
+                        </h3>
+                        <p className="mt-1 text-sm text-ink-muted">{lvl.desc}</p>
+                      </div>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-ink-faint transition-transform group-hover:translate-x-1 group-hover:text-accent" />
+                    </Link>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerGroup>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="section-rule mb-6 pt-3">
-                <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
-                  Writers
-                </h2>
-              </div>
+              <SectionRule className="mb-6">
+                <MaskReveal delay={0.06}>
+                  <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
+                    Writers
+                  </h2>
+                </MaskReveal>
+              </SectionRule>
               {authors.length === 0 ? (
                 <p className="text-sm text-ink-faint">Contributor profiles appear here once added.</p>
               ) : (
-                <div className="divide-y divide-border border-b border-border">
+                <StaggerGroup stagger={0.07} className="divide-y divide-border border-b border-border">
                   {authors.slice(0, 4).map((author) => (
-                    <Link
-                      key={author.id}
-                      href={`/author/${author.slug}`}
-                      className="group flex items-center gap-4 py-4"
-                    >
-                      <Image
-                        src={author.avatarUrl || '/images/editorial/author-portrait.webp'}
-                        alt={author.displayName}
-                        width={52}
-                        height={52}
-                        className="h-[52px] w-[52px] shrink-0 rounded-full object-cover"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-display truncate text-base font-bold text-ink transition-colors group-hover:text-accent">
-                          {author.displayName}
-                        </h3>
-                        <p className="truncate text-xs text-ink-muted">
-                          {author.headline || 'Security Writer'}
-                        </p>
-                      </div>
-                      <span className="shrink-0 text-xs tabular-nums text-ink-faint">
-                        {author._count?.posts ?? 0} stories
-                      </span>
-                    </Link>
+                    <StaggerItem key={author.id} y={14}>
+                      <Link
+                        href={`/author/${author.slug}`}
+                        className="group flex items-center gap-4 py-4"
+                      >
+                        <Image
+                          src={author.avatarUrl || '/images/editorial/author-portrait.webp'}
+                          alt={author.displayName}
+                          width={52}
+                          height={52}
+                          className="h-[52px] w-[52px] shrink-0 rounded-full object-cover"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <h3 className="font-display truncate text-base font-bold text-ink transition-colors group-hover:text-accent">
+                            {author.displayName}
+                          </h3>
+                          <p className="truncate text-xs text-ink-muted">
+                            {author.headline || 'Security Writer'}
+                          </p>
+                        </div>
+                        <span className="shrink-0 text-xs tabular-nums text-ink-faint">
+                          {author._count?.posts ?? 0} stories
+                        </span>
+                      </Link>
+                    </StaggerItem>
                   ))}
-                </div>
+                </StaggerGroup>
               )}
             </div>
           </div>
@@ -609,11 +643,13 @@ export default async function HomePage() {
 
       {/* BAND 11 (Minimal Vermilion-Tinted Warm Gradient) — Typographic Newsletter Strip */}
       <section id="newsletter" className="band-newsletter section-edge border-t-2 border-ink py-16 lg:py-20">
-        <div className="mx-auto grid max-w-publication items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <ScrollReveal className="mx-auto grid max-w-publication items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
-            <h2 className="font-display text-3xl font-bold leading-tight tracking-[-0.035em] text-ink sm:text-4xl">
-              One email a week.
-            </h2>
+            <MaskReveal>
+              <h2 className="font-display text-3xl font-bold leading-tight tracking-[-0.035em] text-ink sm:text-4xl">
+                One email a week.
+              </h2>
+            </MaskReveal>
             <p className="mt-2.5 max-w-md text-sm leading-relaxed text-ink-muted">
               New cybersecurity write-ups, networking guides, and tutorials straight to your inbox.
             </p>
@@ -624,7 +660,7 @@ export default async function HomePage() {
               Confirm once by email. Unsubscribe anytime.
             </p>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

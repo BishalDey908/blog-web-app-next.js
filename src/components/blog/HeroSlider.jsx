@@ -103,11 +103,14 @@ export function HeroSlider({ slides = [], fallbackTagline = '', fallbackDescript
       <AnimatePresence mode="wait">
         <motion.div
           key={activeSlide.id}
-          initial={prefersReduced ? false : { opacity: 0, scale: 1.015 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={prefersReduced ? false : { opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: prefersReduced || paused ? 1.0 : 1.055 }}
           exit={prefersReduced ? undefined : { opacity: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0"
+          transition={{
+            opacity: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+            scale: { duration: prefersReduced ? 0 : AUTOPLAY_MS / 1000 + 0.6, ease: 'linear' },
+          }}
+          className="absolute inset-0 will-change-transform"
         >
           <Image
             src={activeSlide.imageUrl}
@@ -203,20 +206,36 @@ export function HeroSlider({ slides = [], fallbackTagline = '', fallbackDescript
                     aria-label={`Slide ${idx + 1}: ${slide.title}`}
                     aria-current={isActive ? 'true' : undefined}
                     className={cn(
-                      'group flex max-w-[240px] items-center gap-2.5 text-left transition-opacity',
+                      'group relative flex max-w-[240px] flex-col gap-1.5 pb-2 text-left transition-opacity',
                       isActive ? 'opacity-100' : 'opacity-55 hover:opacity-85'
                     )}
                   >
-                    <span
-                      className={cn(
-                        'font-display text-sm font-bold tabular-nums',
-                        isActive ? 'text-[#ff6f56]' : 'text-white'
-                      )}
-                    >
-                      0{idx + 1}
+                    <span className="flex items-center gap-2.5">
+                      <span
+                        className={cn(
+                          'font-display text-sm font-bold tabular-nums',
+                          isActive ? 'text-[#ff6f56]' : 'text-white'
+                        )}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span className="line-clamp-1 text-xs font-medium text-white">
+                        {slide.title}
+                      </span>
                     </span>
-                    <span className="line-clamp-1 text-xs font-medium text-white">
-                      {slide.title}
+                    <span className="relative h-[2px] w-full overflow-hidden bg-white/15">
+                      {isActive && (
+                        <motion.span
+                          key={`${activeSlide.id}-${paused ? 'paused' : 'run'}`}
+                          initial={{ scaleX: prefersReduced ? 1 : 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{
+                            duration: prefersReduced || paused ? 0 : AUTOPLAY_MS / 1000,
+                            ease: 'linear',
+                          }}
+                          className="absolute inset-0 origin-left bg-[#ef5336]"
+                        />
+                      )}
                     </span>
                   </button>
                 );

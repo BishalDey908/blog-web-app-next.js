@@ -73,7 +73,11 @@ export function ParallaxBanner({
       />
 
       <div className="relative z-10 mx-auto w-full max-w-publication px-4 py-16 sm:px-6 lg:px-8">
-        <div
+        <motion.div
+          initial={prefersReduced ? false : { opacity: 0, y: 26 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className={cn(
             'max-w-2xl',
             align === 'center' && 'mx-auto text-center'
@@ -96,13 +100,17 @@ export function ParallaxBanner({
             <div className="mt-7">
               <Link
                 href={ctaHref}
-                className="inline-flex items-center gap-2 border-b-2 border-[#ef5336] pb-1 text-sm font-bold text-white transition-colors hover:text-[#ff8c75]"
+                className="group inline-flex items-center gap-2 border-b-2 border-[#ef5336] pb-1 text-sm font-bold text-white transition-colors hover:text-[#ff8c75]"
               >
-                {ctaLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                {ctaLabel}{' '}
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

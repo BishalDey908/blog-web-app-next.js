@@ -29,6 +29,7 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
   const [topicsOpen, setTopicsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
   const searchBtnRef = useRef(null);
   const searchInputRef = useRef(null);
@@ -70,6 +71,13 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
   }, [searchOpen]);
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
     if (searchOpen) {
       requestAnimationFrame(() => searchInputRef.current?.focus());
     }
@@ -96,9 +104,29 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
       active ? 'text-accent' : 'text-ink-muted hover:text-ink'
     );
 
+  const renderNavUnderline = (active) =>
+    active ? (
+      <motion.span
+        layoutId="nav-active-bar"
+        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+        aria-hidden="true"
+        className="absolute inset-x-0 -bottom-[2px] h-[2px] bg-accent"
+      />
+    ) : null;
+
   return (
-    <header className="glass-nav sticky top-0 z-40 w-full">
-      <div className="mx-auto flex h-16 max-w-publication items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header
+      className={cn(
+        'glass-nav sticky top-0 z-40 w-full transition-shadow duration-300',
+        scrolled && 'shadow-[0_6px_24px_-16px_rgba(17,17,19,0.28)] dark:shadow-[0_6px_24px_-12px_rgba(0,0,0,0.65)]'
+      )}
+    >
+      <div
+        className={cn(
+          'mx-auto flex max-w-publication items-center justify-between gap-4 px-4 transition-[height] duration-300 sm:px-6 lg:px-8',
+          scrolled ? 'h-14' : 'h-16'
+        )}
+      >
         {/* Bold Editorial Masthead Wordmark */}
         <Link href="/" className="shrink-0" aria-label={`${siteName} home`}>
           <span className="font-display inline-flex items-baseline text-[22px] font-bold tracking-[-0.045em] text-ink">
@@ -113,9 +141,11 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
         <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
           <Link href="/" className={linkCls(pathname === '/')}>
             Home
+            {renderNavUnderline(pathname === '/')}
           </Link>
           <Link href="/blog" className={linkCls(pathname === '/blog')}>
             Articles
+            {renderNavUnderline(pathname === '/blog')}
           </Link>
 
           <div ref={dropdownRef} className="relative">
@@ -132,6 +162,7 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
                 className={cn('h-3.5 w-3.5 transition-transform duration-150', topicsOpen && 'rotate-180')}
                 aria-hidden="true"
               />
+              {renderNavUnderline(pathname?.startsWith('/category/'))}
             </button>
 
             <AnimatePresence>
@@ -193,6 +224,7 @@ export function Navbar({ siteName = 'Rootcause', categories = [] }) {
           </Link>
           <Link href="/about" className={linkCls(pathname === '/about')}>
             About
+            {renderNavUnderline(pathname === '/about')}
           </Link>
         </nav>
 

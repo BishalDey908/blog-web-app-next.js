@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -47,10 +48,20 @@ export function EditorialCarousel({
     <div className={cn('w-full', className)}>
       <div
         className={cn(
-          'mb-7 flex flex-wrap items-end justify-between gap-4 border-t-2 pt-3',
-          dark ? 'border-white' : 'border-ink'
+          'relative mb-7 flex flex-wrap items-end justify-between gap-4 pt-3'
         )}
       >
+        <motion.span
+          aria-hidden="true"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className={cn(
+            'absolute inset-x-0 top-0 h-[2px] origin-left',
+            dark ? 'bg-white' : 'bg-ink'
+          )}
+        />
         <div>
           {eyebrow && (
             <p
@@ -122,9 +133,10 @@ export function EditorialCarousel({
           dark ? 'bg-white/15' : 'bg-border'
         )}
       >
-        <div
-          className="h-full bg-accent transition-all duration-150"
-          style={{ width: `${Math.max(18, Math.round(progress * 100))}%` }}
+        <motion.div
+          className="h-full origin-left bg-accent"
+          animate={{ scaleX: Math.max(0.18, progress) }}
+          transition={{ type: 'spring', stiffness: 220, damping: 30 }}
         />
       </div>
     </div>
