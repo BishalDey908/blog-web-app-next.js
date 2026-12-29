@@ -38,7 +38,7 @@ export function ParallaxBanner({
     <section
       ref={containerRef}
       className={cn(
-        'relative flex w-full items-center overflow-hidden bg-[#0E0E10] text-white',
+        'relative flex w-full items-center overflow-hidden border-y border-black/15 bg-[#0E0E10] text-white dark:border-white/10',
         heightClass,
         className
       )}
@@ -62,9 +62,13 @@ export function ParallaxBanner({
         className={cn(
           'pointer-events-none absolute inset-0',
           align === 'center'
-            ? 'bg-[#0b0b0d]/70'
-            : 'bg-gradient-to-r from-[#0b0b0d]/90 via-[#0b0b0d]/65 to-[#0b0b0d]/35'
+            ? 'bg-gradient-to-b from-[#0b0b0d]/75 via-[#0b0b0d]/65 to-[#0b0b0d]/80'
+            : 'bg-gradient-to-r from-[#0b0b0d]/92 via-[#0b0b0d]/68 to-[#0b0b0d]/35'
         )}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#ef5336]/75 to-transparent"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-publication px-4 py-16 sm:px-6 lg:px-8">

@@ -36,38 +36,45 @@ export default async function CategoryArchivePage({ params, searchParams }) {
   }
 
   return (
-    <div className="mx-auto max-w-publication px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
-      <Breadcrumbs items={[{ label: 'Articles', href: '/blog' }, { label: category.name }]} />
+    <div className="flex flex-col">
+      <div className="band-page-header border-b border-border">
+        <div className="mx-auto max-w-publication px-4 pb-8 pt-10 sm:px-6 lg:px-8 lg:pt-12">
+          <Breadcrumbs items={[{ label: 'Articles', href: '/blog' }, { label: category.name }]} />
 
-      <header className="section-rule mb-10 grid gap-8 border-b border-border pb-8 pt-4 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent-ink">
-            Topic
-          </p>
-          <h1 className="font-display mt-2 text-3xl font-bold tracking-[-0.035em] text-ink sm:text-5xl">
-            {category.name}
-          </h1>
-          {category.description && (
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
-              {category.description}
-            </p>
-          )}
-          <p className="mt-4 text-xs font-medium text-ink-faint">
-            {archive.total} {archive.total === 1 ? 'story' : 'stories'}
-          </p>
-        </div>
+          <header className="section-rule grid gap-8 pt-4 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent-ink">
+                Topic
+              </p>
+              <h1 className="font-display mt-2 text-3xl font-bold tracking-[-0.035em] text-ink sm:text-5xl">
+                {category.name}
+              </h1>
+              {category.description && (
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">
+                  {category.description}
+                </p>
+              )}
+              <p className="mt-4 text-xs font-medium text-ink-faint">
+                {archive.total} {archive.total === 1 ? 'story' : 'stories'}
+              </p>
+            </div>
 
-        <div className="relative aspect-[21/9] overflow-hidden bg-subtle lg:col-span-5">
-          <Image
-            src="/images/editorial/category-banner.webp"
-            alt={category.name}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 480px"
-            className="object-cover"
-          />
+            <div className="relative aspect-[21/9] overflow-hidden bg-subtle lg:col-span-5">
+              <Image
+                src="/images/editorial/category-banner.webp"
+                alt={category.name}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 480px"
+                className="object-cover"
+              />
+            </div>
+          </header>
         </div>
-      </header>
+      </div>
+
+      <section className="band-white section-edge flex-1 py-12">
+        <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
 
       {archive.posts.length > 0 ? (
         <>
@@ -108,6 +115,8 @@ export default async function CategoryArchivePage({ params, searchParams }) {
       ) : (
         <p className="py-12 text-sm text-ink-muted">No published articles in this topic yet.</p>
       )}
+        </div>
+      </section>
     </div>
   );
 }

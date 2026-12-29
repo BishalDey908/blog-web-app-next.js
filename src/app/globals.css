@@ -3,15 +3,17 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
+
   /* Crisp editorial paper canvas — warm neutral white, zero SaaS blue tint */
-  --bg-canvas: #faf9f6;
+  --bg-canvas: #f7f5f0;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1efe9;
+  --bg-subtle: #eae6dc;
   --text-primary: #111113;
-  --text-secondary: #3f3f44;
-  --text-muted: #6c6b70;
-  --border-default: #e4e1d9;
-  --border-strong: #c8c4ba;
+  --text-secondary: #3a3a40;
+  --text-muted: #626167;
+  --border-default: #dcd7cc;
+  --border-strong: #beb8aa;
 
   /* Signature investigative-press vermilion accent */
   --accent-primary: #d9381e;
@@ -26,21 +28,38 @@
   --status-info: #28568f;
 
   --glass-bg: #ffffff;
-  --glass-bg-strong: rgba(250, 249, 246, 0.94);
-  --glass-border: #e4e1d9;
-  --glass-shadow: none;
+  --glass-bg-strong: rgba(255, 255, 255, 0.9);
+  --glass-border: #dcd7cc;
+  --glass-shadow: 0 1px 0 rgba(17, 17, 19, 0.04);
+
+  /* Minimal editorial section gradients (light mode) */
+  --band-white: linear-gradient(180deg, #ffffff 0%, #faf9f6 100%);
+  --band-paper: radial-gradient(120% 80% at 10% 0%, rgba(217, 56, 30, 0.035) 0%, rgba(217, 56, 30, 0) 55%),
+    linear-gradient(180deg, #f4f1ea 0%, #ece7dc 100%);
+  --band-stone: radial-gradient(110% 90% at 90% 10%, rgba(40, 86, 143, 0.045) 0%, rgba(40, 86, 143, 0) 55%),
+    linear-gradient(135deg, #eae5db 0%, #f1ede5 55%, #e3ddd1 100%);
+  --band-coverage: radial-gradient(95% 110% at 0% 0%, rgba(217, 56, 30, 0.055) 0%, rgba(217, 56, 30, 0) 50%),
+    linear-gradient(135deg, #e5e9ee 0%, #eff1f4 52%, #e6e2d9 100%);
+  --band-mist: linear-gradient(180deg, #eef0f3 0%, #f5f3ee 100%);
+  --band-newsletter: radial-gradient(90% 120% at 100% 0%, rgba(217, 56, 30, 0.075) 0%, rgba(217, 56, 30, 0) 60%),
+    linear-gradient(135deg, #f2eae4 0%, #ede8df 55%, #e4dfd4 100%);
+  --band-footer: linear-gradient(180deg, #e3dfd5 0%, #d8d3c7 100%);
+  --band-page-header: radial-gradient(85% 110% at 100% 0%, rgba(217, 56, 30, 0.045) 0%, rgba(217, 56, 30, 0) 55%),
+    linear-gradient(180deg, #efece4 0%, #f7f5f0 100%);
 }
 
 .dark {
+  color-scheme: dark;
+
   /* True architectural carbon dark mode */
   --bg-canvas: #0c0c0e;
   --bg-surface: #141417;
-  --bg-subtle: #1e1e22;
+  --bg-subtle: #1e1e23;
   --text-primary: #f5f4f0;
-  --text-secondary: #c9c7c0;
-  --text-muted: #93908a;
-  --border-default: rgba(255, 255, 255, 0.11);
-  --border-strong: rgba(255, 255, 255, 0.24);
+  --text-secondary: #cbc9c2;
+  --text-muted: #98958f;
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
 
   --accent-primary: #ef5336;
   --accent-hover: #f66d54;
@@ -53,9 +72,24 @@
   --status-info: #6fa8e8;
 
   --glass-bg: #141417;
-  --glass-bg-strong: rgba(12, 12, 14, 0.92);
-  --glass-border: rgba(255, 255, 255, 0.11);
-  --glass-shadow: none;
+  --glass-bg-strong: rgba(12, 12, 14, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  /* Minimal editorial section gradients (dark mode) */
+  --band-white: linear-gradient(180deg, #131317 0%, #0f0f12 100%);
+  --band-paper: radial-gradient(120% 80% at 10% 0%, rgba(239, 83, 54, 0.055) 0%, rgba(239, 83, 54, 0) 52%),
+    linear-gradient(180deg, #0b0b0d 0%, #101014 100%);
+  --band-stone: radial-gradient(110% 90% at 90% 10%, rgba(111, 168, 232, 0.055) 0%, rgba(111, 168, 232, 0) 52%),
+    linear-gradient(135deg, #17171b 0%, #121216 55%, #1a1715 100%);
+  --band-coverage: radial-gradient(95% 110% at 0% 0%, rgba(239, 83, 54, 0.08) 0%, rgba(239, 83, 54, 0) 50%),
+    linear-gradient(135deg, #171a21 0%, #101216 55%, #161211 100%);
+  --band-mist: linear-gradient(180deg, #14161a 0%, #0d0e11 100%);
+  --band-newsletter: radial-gradient(90% 120% at 100% 0%, rgba(239, 83, 54, 0.11) 0%, rgba(239, 83, 54, 0) 58%),
+    linear-gradient(135deg, #1d1514 0%, #141214 55%, #0e0e11 100%);
+  --band-footer: linear-gradient(180deg, #0e0e11 0%, #08080a 100%);
+  --band-page-header: radial-gradient(85% 110% at 100% 0%, rgba(239, 83, 54, 0.07) 0%, rgba(239, 83, 54, 0) 55%),
+    linear-gradient(180deg, #141418 0%, #0c0c0e 100%);
 }
 
 @layer base {
@@ -80,6 +114,11 @@
     font-family: 'Sora Variable', 'Inter Variable', system-ui, sans-serif;
   }
 
+  select option {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
   *:focus-visible {
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
@@ -95,12 +134,69 @@
   .glass-nav {
     background: var(--glass-bg-strong);
     border-bottom: 1px solid var(--glass-border);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
 
   .section-rule {
     border-top: 2px solid var(--text-primary);
+  }
+
+  /* Subtle horizontal gradient edge separator between sections */
+  .section-edge {
+    position: relative;
+  }
+
+  .section-edge::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--border-strong) 18%,
+      var(--border-strong) 82%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  .band-white {
+    background-image: var(--band-white);
+  }
+
+  .band-paper {
+    background-image: var(--band-paper);
+  }
+
+  .band-stone {
+    background-image: var(--band-stone);
+  }
+
+  .band-coverage {
+    background-image: var(--band-coverage);
+    color: var(--text-primary);
+  }
+
+  .band-mist {
+    background-image: var(--band-mist);
+  }
+
+  .band-newsletter {
+    background-image: var(--band-newsletter);
+  }
+
+  .band-page-header {
+    background-image: var(--band-page-header);
+  }
+
+  .site-footer {
+    background-image: var(--band-footer);
+    color: var(--text-secondary);
   }
 
   .band-carbon {

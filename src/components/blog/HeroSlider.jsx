@@ -80,6 +80,10 @@ export function HeroSlider({ slides = [], fallbackTagline = '', fallbackDescript
             </a>
           </div>
         </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2px] bg-gradient-to-r from-[#ef5336] via-[#ef5336]/40 to-transparent"
+        />
       </section>
     );
   }
@@ -238,6 +242,10 @@ export function HeroSlider({ slides = [], fallbackTagline = '', fallbackDescript
           </div>
         )}
       </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[2px] bg-gradient-to-r from-[#ef5336] via-[#ef5336]/40 to-transparent"
+      />
     </section>
   );
 }

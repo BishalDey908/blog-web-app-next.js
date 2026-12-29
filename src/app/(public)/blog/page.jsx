@@ -44,77 +44,84 @@ export default async function BlogArchivePage({ searchParams }) {
   };
 
   return (
-    <div className="mx-auto max-w-publication px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
-      <Breadcrumbs items={[{ label: 'Articles' }]} />
+    <div className="flex flex-col">
+      <div className="band-page-header border-b border-border">
+        <div className="mx-auto max-w-publication px-4 pb-8 pt-10 sm:px-6 lg:px-8 lg:pt-12">
+          <Breadcrumbs items={[{ label: 'Articles' }]} />
 
-      <header className="section-rule mb-10 pb-8 pt-4 border-b border-border">
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent-ink">
-          Archive
-        </p>
-        <h1 className="font-display mt-2 text-3xl font-bold tracking-[-0.035em] text-ink sm:text-5xl">
-          All Articles
-        </h1>
-        <p className="mt-2.5 max-w-2xl text-sm text-ink-muted">
-          Filter cybersecurity write-ups, networking guides, and tutorials by topic or depth.
-        </p>
+          <header className="section-rule pt-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent-ink">
+              Archive
+            </p>
+            <h1 className="font-display mt-2 text-3xl font-bold tracking-[-0.035em] text-ink sm:text-5xl">
+              All Articles
+            </h1>
+            <p className="mt-2.5 max-w-2xl text-sm text-ink-muted">
+              Filter cybersecurity write-ups, networking guides, and tutorials by topic or depth.
+            </p>
 
-        <form method="GET" action="/blog" className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          <label htmlFor="archive-search-q" className="sr-only">
-            Filter articles by keyword
-          </label>
-          <input
-            id="archive-search-q"
-            type="search"
-            name="q"
-            defaultValue={q}
-            placeholder="Keyword..."
-            className="h-10 border-b-2 border-border-strong bg-transparent text-sm text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none lg:col-span-2"
-          />
-          <select
-            name="category"
-            defaultValue={categorySlug}
-            aria-label="Filter by category"
-            className="h-10 border-b-2 border-border-strong bg-transparent text-sm text-ink focus:border-ink focus:outline-none"
-          >
-            <option value="">All Topics</option>
-            {categories.map((c) => (
-              <option key={c.id} value={c.slug}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <select
-            name="difficulty"
-            defaultValue={difficulty}
-            aria-label="Filter by difficulty"
-            className="h-10 border-b-2 border-border-strong bg-transparent text-sm text-ink focus:border-ink focus:outline-none"
-          >
-            <option value="">All Levels</option>
-            <option value="BEGINNER">Foundations</option>
-            <option value="INTERMEDIATE">Intermediate</option>
-            <option value="ADVANCED">Advanced</option>
-            <option value="RESEARCH">Research</option>
-          </select>
-          <div className="flex gap-3">
-            <select
-              name="sort"
-              defaultValue={sort}
-              aria-label="Sort articles"
-              className="h-10 flex-1 border-b-2 border-border-strong bg-transparent text-sm text-ink focus:border-ink focus:outline-none"
-            >
-              <option value="latest">Latest</option>
-              <option value="popular">Most Read</option>
-              <option value="updated">Updated</option>
-            </select>
-            <button
-              type="submit"
-              className="h-10 rounded-[2px] bg-ink px-5 text-xs font-bold uppercase tracking-[0.08em] text-canvas transition-colors hover:bg-accent hover:text-white"
-            >
-              Apply
-            </button>
-          </div>
-        </form>
-      </header>
+            <form method="GET" action="/blog" className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              <label htmlFor="archive-search-q" className="sr-only">
+                Filter articles by keyword
+              </label>
+              <input
+                id="archive-search-q"
+                type="search"
+                name="q"
+                defaultValue={q}
+                placeholder="Keyword..."
+                className="h-10 border-b-2 border-border-strong bg-transparent text-sm text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none lg:col-span-2"
+              />
+              <select
+                name="category"
+                defaultValue={categorySlug}
+                aria-label="Filter by category"
+                className="h-10 border-b-2 border-border-strong bg-transparent text-sm text-ink focus:border-ink focus:outline-none"
+              >
+                <option value="">All Topics</option>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.slug}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+              <select
+                name="difficulty"
+                defaultValue={difficulty}
+                aria-label="Filter by difficulty"
+                className="h-10 border-b-2 border-border-strong bg-transparent text-sm text-ink focus:border-ink focus:outline-none"
+              >
+                <option value="">All Levels</option>
+                <option value="BEGINNER">Foundations</option>
+                <option value="INTERMEDIATE">Intermediate</option>
+                <option value="ADVANCED">Advanced</option>
+                <option value="RESEARCH">Research</option>
+              </select>
+              <div className="flex gap-3">
+                <select
+                  name="sort"
+                  defaultValue={sort}
+                  aria-label="Sort articles"
+                  className="h-10 flex-1 border-b-2 border-border-strong bg-transparent text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value="latest">Latest</option>
+                  <option value="popular">Most Read</option>
+                  <option value="updated">Updated</option>
+                </select>
+                <button
+                  type="submit"
+                  className="h-10 rounded-[2px] bg-ink px-5 text-xs font-bold uppercase tracking-[0.08em] text-canvas transition-colors hover:bg-accent hover:text-white"
+                >
+                  Apply
+                </button>
+              </div>
+            </form>
+          </header>
+        </div>
+      </div>
+
+      <section className="band-white section-edge flex-1 py-12">
+        <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
 
       {archive.posts.length > 0 ? (
         <>
@@ -161,6 +168,8 @@ export default async function BlogArchivePage({ searchParams }) {
           </Link>
         </div>
       )}
+        </div>
+      </section>
     </div>
   );
 }

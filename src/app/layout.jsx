@@ -21,7 +21,7 @@ export const metadata = {
     'Independent cybersecurity publication featuring vulnerability research, penetration testing methodologies, ethical hacking write-ups, and defensive engineering.',
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('zt-theme');if(t==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('zt-theme');var r=document.documentElement;if(t==='dark'){r.classList.add('dark');}else{r.classList.remove('dark');}}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (

@@ -153,10 +153,10 @@ export default async function HomePage() {
         fallbackDescription={settings?.description}
       />
 
-      {/* BAND 2 (Pure White Surface) — Numbered Most-Read Strip */}
+      {/* BAND 2 (Crisp White Gradient) — Numbered Most-Read Strip */}
       {trendingStrip.length > 0 && (
-        <section aria-label="Most read stories" className="border-b border-border bg-surface">
-          <div className="mx-auto max-w-publication px-4 py-7 sm:px-6 lg:px-8">
+        <section aria-label="Most read stories" className="band-white relative border-b border-border">
+          <div className="mx-auto max-w-publication px-4 py-8 sm:px-6 lg:px-8">
             <div className="mb-4 flex items-baseline justify-between">
               <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink">
                 Most Read
@@ -193,15 +193,15 @@ export default async function HomePage() {
       )}
 
       {adSlots.header_banner && (
-        <div className="bg-canvas">
+        <div className="band-paper">
           <div className="mx-auto w-full max-w-publication px-4 pt-8 sm:px-6 lg:px-8">
             <AdSlotRenderer placement={adSlots.header_banner} />
           </div>
         </div>
       )}
 
-      {/* BAND 3 (Warm Newsprint Canvas) — Asymmetric Newspaper Front Page */}
-      <section className="bg-canvas py-16">
+      {/* BAND 3 (Warm Editorial Paper Gradient) — Asymmetric Newspaper Front Page */}
+      <section className="band-paper section-edge py-16 lg:py-20">
         <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
           <div className="section-rule mb-8 flex items-baseline justify-between pt-3">
             <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink sm:text-[1.9rem]">
@@ -301,9 +301,9 @@ export default async function HomePage() {
         ctaHref={findCategoryHref(['network'], '/blog')}
       />
 
-      {/* BAND 5 (Pure White Surface) — Slider #2: Trending & Editor's Picks Carousel */}
+      {/* BAND 5 (Crisp White Gradient) — Slider #2: Trending & Editor's Picks Carousel */}
       {carouselPosts.length > 0 && (
-        <section className="border-b border-border bg-surface py-16">
+        <section className="band-white section-edge border-b border-border py-16 lg:py-20">
           <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
             <EditorialCarousel
               eyebrow="Trending Carousel"
@@ -358,42 +358,42 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* BAND 6 (Deep Carbon #0E0E10) — Ruled Coverage Index */}
-      <section className="band-carbon py-16">
+      {/* BAND 6 (Theme-Aware Cool Slate Gradient) — Ruled Coverage Index */}
+      <section className="band-coverage section-edge border-b border-border py-16 lg:py-20">
         <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-4">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#ff6f56]">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.12em] text-accent-ink">
                 Coverage
               </p>
-              <h2 className="font-display text-3xl font-bold leading-tight tracking-[-0.03em] text-white sm:text-4xl">
+              <h2 className="font-display text-3xl font-bold leading-tight tracking-[-0.03em] text-ink sm:text-4xl">
                 What we write about.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-stone-400">
+              <p className="mt-4 text-sm leading-relaxed text-ink-muted">
                 Deep hands-on write-ups across offense, defense, Linux, and network infrastructure.
               </p>
             </div>
 
-            <div className="divide-y divide-white/15 border-y border-white/15 lg:col-span-8">
+            <div className="divide-y divide-border-strong border-y border-border-strong lg:col-span-8">
               {coverageRows.map((row) => (
                 <Link
                   key={row.num}
                   href={row.href}
-                  className="group flex items-start justify-between gap-6 py-6 transition-colors hover:bg-white/[0.03] sm:items-center sm:px-3"
+                  className="group flex items-start justify-between gap-6 py-6 transition-colors hover:bg-ink/[0.03] sm:items-center sm:px-3"
                 >
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6">
-                    <span className="font-display text-sm font-bold tabular-nums text-[#ff6f56]">
+                    <span className="font-display text-sm font-bold tabular-nums text-accent-ink">
                       {row.num}
                     </span>
                     <div>
-                      <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-white transition-colors group-hover:text-[#ff8c75]">
+                      <h3 className="font-display text-xl font-bold tracking-[-0.02em] text-ink transition-colors group-hover:text-accent">
                         {row.title}
                       </h3>
-                      <p className="mt-1 text-sm text-stone-400">{row.summary}</p>
+                      <p className="mt-1 text-sm text-ink-muted">{row.summary}</p>
                     </div>
                   </div>
                   <ArrowRight
-                    className="mt-1 h-5 w-5 shrink-0 text-stone-500 transition-transform duration-200 group-hover:translate-x-1.5 group-hover:text-[#ff6f56] sm:mt-0"
+                    className="mt-1 h-5 w-5 shrink-0 text-ink-faint transition-transform duration-200 group-hover:translate-x-1.5 group-hover:text-accent sm:mt-0"
                     aria-hidden="true"
                   />
                 </Link>
@@ -403,9 +403,9 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* BAND 7 (Warm Stone #F1EFE9) — Slider #3: Visual Topics Photo Carousel */}
+      {/* BAND 7 (Warm Stone Gradient) — Slider #3: Visual Topics Photo Carousel */}
       {categories.length > 0 && (
-        <section className="border-b border-border bg-subtle py-16">
+        <section className="band-stone section-edge border-b border-border py-16 lg:py-20">
           <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
             <EditorialCarousel
               eyebrow="Browse by Subject"
@@ -454,8 +454,8 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* BAND 8 (Pure White Surface) — Latest Articles Grid + Sticky Sidebar */}
-      <section className="bg-surface py-16">
+      {/* BAND 8 (Crisp White Gradient) — Latest Articles Grid + Sticky Sidebar */}
+      <section className="band-white section-edge py-16 lg:py-20">
         <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
@@ -527,8 +527,8 @@ export default async function HomePage() {
         heightClass="min-h-[360px] sm:min-h-[420px]"
       />
 
-      {/* BAND 10 (Warm Newsprint Canvas) — Reading Levels & Writers */}
-      <section className="bg-canvas py-16">
+      {/* BAND 10 (Soft Mist Gradient) — Reading Levels & Writers */}
+      <section className="band-mist section-edge border-b border-border py-16 lg:py-20">
         <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -600,15 +600,15 @@ export default async function HomePage() {
       </section>
 
       {adSlots.footer_banner && (
-        <div className="bg-canvas">
+        <div className="band-mist">
           <div className="mx-auto w-full max-w-publication px-4 pb-12 sm:px-6 lg:px-8">
             <AdSlotRenderer placement={adSlots.footer_banner} />
           </div>
         </div>
       )}
 
-      {/* BAND 11 (Warm Stone #F1EFE9) — Typographic Newsletter Strip */}
-      <section id="newsletter" className="border-t-2 border-ink bg-subtle py-16">
+      {/* BAND 11 (Minimal Vermilion-Tinted Warm Gradient) — Typographic Newsletter Strip */}
+      <section id="newsletter" className="band-newsletter section-edge border-t-2 border-ink py-16 lg:py-20">
         <div className="mx-auto grid max-w-publication items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
             <h2 className="font-display text-3xl font-bold leading-tight tracking-[-0.035em] text-ink sm:text-4xl">

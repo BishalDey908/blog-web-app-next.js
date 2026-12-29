@@ -139,17 +139,19 @@ export default async function ArticleDetailPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <article className="mx-auto max-w-publication px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
-        <Breadcrumbs
-          items={[
-            { label: 'Articles', href: '/blog' },
-            ...(post.category ? [{ label: post.category.name, href: `/category/${post.category.slug}` }] : []),
-            { label: post.title },
-          ]}
-        />
+      <article className="flex flex-col">
+        {/* Clean Magazine Article Masthead Band */}
+        <div className="band-page-header border-b border-border">
+          <div className="mx-auto max-w-publication px-4 pb-10 pt-10 sm:px-6 lg:px-8 lg:pt-12">
+            <Breadcrumbs
+              items={[
+                { label: 'Articles', href: '/blog' },
+                ...(post.category ? [{ label: post.category.name, href: `/category/${post.category.slug}` }] : []),
+                { label: post.title },
+              ]}
+            />
 
-        {/* Clean Magazine Article Masthead */}
-        <header className="max-w-4xl">
+            <header className="max-w-4xl">
           <div className="mb-3 flex flex-wrap items-center gap-3 text-xs">
             {post.category && (
               <Link
@@ -222,10 +224,15 @@ export default async function ArticleDetailPage({ params }) {
             <BookmarkButton postId={post.id} initialCount={post.bookmarkCount} />
           </div>
         </header>
+          </div>
+        </div>
+
+        <div className="band-white section-edge py-10 lg:py-12">
+          <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
 
         {/* Sharp Full-Width Cover Photograph */}
         {featuredImgUrl && (
-          <figure className="my-8">
+          <figure className="mb-10">
             <div className="relative aspect-[16/9] max-h-[560px] w-full overflow-hidden bg-subtle">
               <Image
                 src={featuredImgUrl}
@@ -399,22 +406,26 @@ export default async function ArticleDetailPage({ params }) {
             </div>
           </aside>
         </div>
+          </div>
+        </div>
 
-        {/* Full-Width Related Stories */}
+        {/* Full-Width Related Stories Band */}
         {relatedPosts.length > 0 && (
-          <section aria-label="Related articles" className="section-rule mt-16 pt-4">
-            <div className="mb-8 flex items-baseline justify-between">
-              <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
-                More to Read
-              </h2>
-              <Link href="/blog" className="text-xs font-bold uppercase tracking-[0.08em] text-accent-ink hover:underline">
-                View all →
-              </Link>
-            </div>
-            <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {relatedPosts.map((rel, idx) => (
-                <ArticleCard key={rel.id} post={rel} fallbackIndex={idx} />
-              ))}
+          <section aria-label="Related articles" className="band-paper section-edge border-t border-border py-14 lg:py-16">
+            <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
+              <div className="section-rule mb-8 flex items-baseline justify-between pt-3">
+                <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
+                  More to Read
+                </h2>
+                <Link href="/blog" className="text-xs font-bold uppercase tracking-[0.08em] text-accent-ink hover:underline">
+                  View all →
+                </Link>
+              </div>
+              <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                {relatedPosts.map((rel, idx) => (
+                  <ArticleCard key={rel.id} post={rel} fallbackIndex={idx} />
+                ))}
+              </div>
             </div>
           </section>
         )}

@@ -36,65 +36,72 @@ export default async function SearchPage({ searchParams }) {
   };
 
   return (
-    <div className="mx-auto max-w-publication px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
-      <Breadcrumbs items={[{ label: 'Search' }]} />
+    <div className="flex flex-col">
+      <div className="band-page-header border-b border-border">
+        <div className="mx-auto max-w-publication px-4 pb-8 pt-10 sm:px-6 lg:px-8 lg:pt-12">
+          <Breadcrumbs items={[{ label: 'Search' }]} />
 
-      <header className="section-rule mb-10 border-b border-border pb-8 pt-4">
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent-ink">Search</p>
-        <h1 className="font-display mt-2 text-3xl font-bold tracking-[-0.035em] text-ink sm:text-5xl">
-          Find an article
-        </h1>
+          <header className="section-rule pt-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-accent-ink">Search</p>
+            <h1 className="font-display mt-2 text-3xl font-bold tracking-[-0.035em] text-ink sm:text-5xl">
+              Find an article
+            </h1>
 
-        <form method="GET" action="/search" className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="relative lg:col-span-2">
-            <label htmlFor="search-page-q" className="sr-only">
-              Search titles, techniques, CVE IDs, or tags
-            </label>
-            <Search className="pointer-events-none absolute left-0 top-3 h-4 w-4 text-ink-faint" aria-hidden="true" />
-            <input
-              id="search-page-q"
-              type="search"
-              name="q"
-              defaultValue={q}
-              placeholder="Titles, techniques, CVE IDs, tags..."
-              className="h-10 w-full border-b-2 border-border-strong bg-transparent pl-7 text-sm text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none"
-            />
-          </div>
-          <select
-            name="category"
-            defaultValue={categorySlug}
-            aria-label="Filter by category"
-            className="h-10 border-b-2 border-border-strong bg-transparent text-sm text-ink focus:border-ink focus:outline-none"
-          >
-            <option value="">All Topics</option>
-            {categories.map((c) => (
-              <option key={c.id} value={c.slug}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <div className="flex gap-3">
-            <select
-              name="difficulty"
-              defaultValue={difficulty}
-              aria-label="Filter by difficulty"
-              className="h-10 flex-1 border-b-2 border-border-strong bg-transparent text-sm text-ink focus:border-ink focus:outline-none"
-            >
-              <option value="">Any Level</option>
-              <option value="BEGINNER">Foundations</option>
-              <option value="INTERMEDIATE">Intermediate</option>
-              <option value="ADVANCED">Advanced</option>
-              <option value="RESEARCH">Research</option>
-            </select>
-            <button
-              type="submit"
-              className="h-10 rounded-[2px] bg-ink px-5 text-xs font-bold uppercase tracking-[0.08em] text-canvas transition-colors hover:bg-accent hover:text-white"
-            >
-              Go
-            </button>
-          </div>
-        </form>
-      </header>
+            <form method="GET" action="/search" className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="relative lg:col-span-2">
+                <label htmlFor="search-page-q" className="sr-only">
+                  Search titles, techniques, CVE IDs, or tags
+                </label>
+                <Search className="pointer-events-none absolute left-0 top-3 h-4 w-4 text-ink-faint" aria-hidden="true" />
+                <input
+                  id="search-page-q"
+                  type="search"
+                  name="q"
+                  defaultValue={q}
+                  placeholder="Titles, techniques, CVE IDs, tags..."
+                  className="h-10 w-full border-b-2 border-border-strong bg-transparent pl-7 text-sm text-ink placeholder:text-ink-faint focus:border-ink focus:outline-none"
+                />
+              </div>
+              <select
+                name="category"
+                defaultValue={categorySlug}
+                aria-label="Filter by category"
+                className="h-10 border-b-2 border-border-strong bg-transparent text-sm text-ink focus:border-ink focus:outline-none"
+              >
+                <option value="">All Topics</option>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.slug}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+              <div className="flex gap-3">
+                <select
+                  name="difficulty"
+                  defaultValue={difficulty}
+                  aria-label="Filter by difficulty"
+                  className="h-10 flex-1 border-b-2 border-border-strong bg-transparent text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value="">Any Level</option>
+                  <option value="BEGINNER">Foundations</option>
+                  <option value="INTERMEDIATE">Intermediate</option>
+                  <option value="ADVANCED">Advanced</option>
+                  <option value="RESEARCH">Research</option>
+                </select>
+                <button
+                  type="submit"
+                  className="h-10 rounded-[2px] bg-ink px-5 text-xs font-bold uppercase tracking-[0.08em] text-canvas transition-colors hover:bg-accent hover:text-white"
+                >
+                  Go
+                </button>
+              </div>
+            </form>
+          </header>
+        </div>
+      </div>
+
+      <section className="band-white section-edge flex-1 py-12">
+        <div className="mx-auto max-w-publication px-4 sm:px-6 lg:px-8">
 
       {q || categorySlug || difficulty ? (
         <>
@@ -146,6 +153,8 @@ export default async function SearchPage({ searchParams }) {
       ) : (
         <p className="text-sm text-ink-muted">Enter a search term or pick a filter above.</p>
       )}
+        </div>
+      </section>
     </div>
   );
 }
