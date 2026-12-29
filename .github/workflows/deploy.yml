@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify-and-deploy:
-    name: Verify, Migrate & Deploy (Amplify Gen 3)
+  verify:
+    name: Validate, Lint & Test
     runs-on: ubuntu-latest
 
     steps:
@@ -42,11 +42,61 @@ jobs:
       - name: Run unit tests
         run: npm test
 
-      - name: Configure AWS credentials (OIDC)
+  deploy:
+    name: Migrate & Deploy (Amplify Gen 3)
+    needs: verify
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Check AWS credentials in GitHub Secrets
+        id: aws_auth_check
+        env:
+          HAS_ROLE: ${{ secrets.AWS_ROLE_ARN != '' }}
+          HAS_KEYS: ${{ secrets.AWS_ACCESS_KEY_ID != '' && secrets.AWS_SECRET_ACCESS_KEY != '' }}
+        run: |
+          if [ "$HAS_ROLE" != "true" ] && [ "$HAS_KEYS" != "true" ]; then
+            echo "::error::Missing AWS credentials in GitHub Secrets. Add either AWS_ROLE_ARN (OIDC) or both AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY under Repo -> Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          echo "has_role=$HAS_ROLE" >> "$GITHUB_OUTPUT"
+          echo "has_keys=$HAS_KEYS" >> "$GITHUB_OUTPUT"
+
+      - name: Configure AWS credentials (OIDC Role)
+        if: steps.aws_auth_check.outputs.has_role == 'true'
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ap-south-1
+
+      - name: Configure AWS credentials (IAM Access Keys)
+        if: steps.aws_auth_check.outputs.has_role != 'true' && steps.aws_auth_check.outputs.has_keys == 'true'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-south-1
+
+      - name: Ensure AWS CLI supports amplifygen3 (>= 2.43.0)
+        run: |
+          if ! aws amplifygen3 help >/dev/null 2>&1; then
+            curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscliv2.zip
+            unzip -q /tmp/awscliv2.zip -d /tmp
+            sudo /tmp/aws/install --update
+            rm -rf /tmp/awscliv2.zip /tmp/aws
+          fi
+          aws --version
+
+      - name: Install dependencies (includes prisma generate)
+        run: npm ci
 
       - name: Download Amplify Gen 3 environment variables
         run: aws amplifygen3 var download --app blog-web-app-next-js --env production
